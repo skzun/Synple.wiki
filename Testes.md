@@ -2,7 +2,7 @@
 
 A estabilidade do sistema será comprovada através de automação utilizando ferramentas específicas para cada camada da aplicação.
 
-## 🧪 Bibliotecas de Teste Utilizadas
+## Bibliotecas de Teste Utilizadas
 
 * **Vitest (Testes Unitários):**
   * Responsável por testar lógicas de negócios isoladas.
@@ -13,5 +13,5 @@ A estabilidade do sistema será comprovada através de automação utilizando fe
 * **React Native Testing Library (Testes de Componentes - Frontend):**
   * Garante a renderização correta de botões, inputs e fluxos vitais do aplicativo no Expo.
 
-## 📄 Documentação dos Resultados
+## Documentação dos Resultados
 A cobertura de código (*coverage*) gerada pelas ferramentas será exportada em formato HTML/texto e consolidada em uma pasta dedicada (`/docs/coverage`) no repositório, servindo como evidência das validações acadêmicas realizadas.
