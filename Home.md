@@ -1,10 +1,10 @@
-# Bem-vindo à Wiki do Synple 📅
+# Bem-vindo à Wiki do Synple 
 
 O **Synple** é um aplicativo mobile nativo (Android e iOS) para gerenciamento e agendamento de reuniões. A motivação central do projeto é oferecer uma alternativa de código aberto (open-source) e totalmente gratuita (com custo zero de operação para o cliente final) aos gigantes do mercado. 
 
 O sistema visa combater a complexidade de implantação de outras ferramentas, entregando uma interface extremamente simples, fluida e amigável.
 
-## 📌 Índice da Documentação
+## Índice da Documentação
 
 Navegue pelas páginas abaixo para entender todas as diretrizes e documentações do projeto:
 
