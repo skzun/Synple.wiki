@@ -2,7 +2,7 @@
 
 O aplicativo aplica a filosofia de Clean Design, reduzindo a carga cognitiva e focando na agilidade do usuário.
 
-## 🎨 Identidade Visual
+## Identidade Visual
 
 **Logotipo:** Baseado em um Diagrama de Venn (dois círculos minimalistas sobrepostos com um "S" na interseção).
 
@@ -16,7 +16,7 @@ O aplicativo aplica a filosofia de Clean Design, reduzindo a carga cognitiva e f
 * Títulos: **Poppins**.
 * Corpo de Texto: **Inter** ou **Roboto**.
 
-## 📱 Padrões de Telas e Navegação
+## Padrões de Telas e Navegação
 
 1. **Bottom Tabs:** Quatro abas principais (Início, Calendário, Nova Reunião, Perfil).
 2. **Regra dos 3 Cliques:** O fluxo principal de iniciar o agendamento de uma reunião não deve exigir mais que três interações a partir do Dashboard.
