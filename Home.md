@@ -10,7 +10,7 @@ O sistema visa combater a complexidade de implantação de outras ferramentas, e
 
 Navegue pelas páginas abaixo para entender todas as diretrizes, arquitetura e especificações do projeto:
 
-1. 🎯 **[Incremento 1 — Especificação Completa (Slides 4 a 12)](Incremento-1):**
+1. 🎯 **[Incremento 1 — Especificação Completa](Incremento-1):**
    - Diagrama de Casos de Uso
    - Descrição dos Requisitos Funcionais (RF01 ao RF18) no formulário padrão
    - Diagrama de Classes e Dicionário de Dados
