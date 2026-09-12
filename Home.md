@@ -13,6 +13,7 @@ Navegue pelas páginas abaixo para entender todas as diretrizes e documentaçõe
 3. [Guia de Interface (UI/UX)](Interface-e-UX)
 4. [Padrões de Código e Contribuição](Padroes-de-Codigo)
 5. [Testes e Validações](Testes)
+6. [Incremento 1 — Especificação Completa](Incremento-1)
 
 ---
 **Origem do Nome:** Fusão de *Synchronization* (Sincronia) e *People* (Pessoas). A sonoridade remete a "Simples", o pilar do nosso sistema.
