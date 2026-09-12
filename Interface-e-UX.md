@@ -22,3 +22,10 @@ O aplicativo aplica a filosofia de Clean Design, reduzindo a carga cognitiva e f
 2. **Regra dos 3 Cliques:** O fluxo principal de iniciar o agendamento de uma reunião não deve exigir mais que três interações a partir do Dashboard.
 3. **Agendamento:** Horários livres ficam em Azul Índigo; horários conflitantes assumem tom cinza inativo.
 4. **Feedback:** Erros utilizam cores quentes suaves (laranja/vermelho claro) para não gerar ansiedade.
+
+## Suporte a Tema Claro e Escuro (Dynamic ThemeContext)
+
+O Synple disponibiliza suporte nativo e reativo a **Tema Claro (`LIGHT`)** e **Tema Escuro (`DARK`)**:
+* **Tema Claro:** Superfície `#F7F8FC`, cartões `#FFFFFF`, tipografia `#1E293B` e barra de status do sistema com ícones escuros.
+* **Tema Escuro:** Superfície `#0B0F19` (Slate profundo), cartões e cabeçalho `#171E2E` (bordas `#283347`), tipografia `#F1F5F9`, inputs `#0F172A` e barra de status do sistema com ícones claros (`light`).
+* A alternância é selecionável pelo usuário em **Perfil -> Tema preferido** e persiste localmente no dispositivo.

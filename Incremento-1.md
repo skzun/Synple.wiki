@@ -314,17 +314,27 @@ flowchart LR
 
 ### RF11: Recuperação de Conta
 * **Identificador:** UC11 / RF11
-* **Nome do Caso de Uso:** Recuperar Conta
-* **Atores:** Usuário Autenticado / Visitante
-* **Sumário:** Solicita envio simulado de instruções para recuperação de conta e redefinição de credenciais.
-* **Pré-condições:** Nenhuma.
-* **Pós-condições:** Registro do timestamp de solicitação de recuperação associado à conta.
+* **Nome do Caso de Uso:** Recuperar Conta e Redefinir Senha
+* **Atores:** Usuário (Visitante ou Autenticado)
+* **Sumário:** Permite ao usuário que esqueceu sua senha solicitar um link de recuperação e cadastrar uma nova senha para restabelecer o acesso à sua conta.
+* **Pré-condições:** O usuário deve possuir uma conta cadastrada no sistema.
+* **Pós-condições:** Nova senha cadastrada e validada no armazenamento local/banco de dados.
 * **Fluxo Principal:**
-  1. O usuário aciona a opção "Recuperar conta por e-mail" na tela de perfil ou login.
-  2. O sistema registra a data/hora da solicitação na conta do usuário.
-  3. O sistema exibe instruções com mensagem informando o e-mail de destino (e a senha corrente para fins de demonstração acadêmica).
+  1. Na tela inicial de login, o usuário clica no link "Esqueci minha senha".
+  2. O sistema exibe o formulário de recuperação solicitando o "E-mail cadastrado".
+  3. O usuário digita seu e-mail e clica em "Enviar link de recuperação".
+  4. O sistema valida se o e-mail existe na base de dados.
+  5. O sistema gera um token seguro de recuperação (`recoveryToken`), registra o timestamp da solicitação e simula o link de recuperação (`https://synple.app/redefinir-senha?token=...`).
+  6. O sistema avança imediatamente para o formulário de redefinição de credenciais: "Nova senha" e "Confirmar nova senha".
+  7. O usuário informa a nova senha desejada (mínimo de 6 caracteres) e a confirmação.
+  8. O usuário aciona "Redefinir senha e salvar".
+  9. O sistema valida os requisitos de segurança da senha, atualiza o registro do usuário e exibe mensagem de sucesso.
+  10. O usuário é redirecionado de volta para a tela de login já com o e-mail e nova senha preenchidos.
+* **Fluxos Alternativos:**
+  * *FA01 - Recuperação via Perfil:* O usuário já autenticado pode solicitar instruções de recuperação na aba "Perfil" clicando em "Recuperar conta por e-mail".
 * **Exceções:**
-  * Nenhuma.
+  * *EX01 - E-mail não cadastrado:* O sistema bloqueia a operação e alerta "E-mail não encontrado: Não encontramos nenhuma conta vinculada a este e-mail".
+  * *EX02 - Nova senha curta ou divergente:* O sistema alerta "A nova senha deve ter no mínimo 6 caracteres e coincidir com a confirmação".
 
 ---
 
@@ -338,7 +348,7 @@ flowchart LR
 * **Fluxo Principal:**
   1. O usuário acessa a aba "Perfil".
   2. Na seção "Dados pessoais", o usuário altera Nome, E-mail ou Telefone.
-  3. O sistema formata automaticamente o campo de telefone com máscara conforme a digitação.
+  3. O sistema formata automaticamente o campo de telefone com máscara conforme a digitação (`(00) 00000-0000`).
   4. O usuário clica em "Salvar dados".
   5. O sistema valida o preenchimento dos campos, o formato do e-mail, a validade do telefone (DDD + 8 ou 9 dígitos) e a unicidade do e-mail.
   6. O sistema atualiza os dados do usuário e exibe alerta de sucesso.
@@ -350,16 +360,23 @@ flowchart LR
 
 ### RF13: Tema Preferido do Aplicativo
 * **Identificador:** UC13 / RF13
-* **Nome do Caso de Uso:** Definir Tema Preferido
+* **Nome do Caso de Uso:** Definir Tema Preferido (Claro / Escuro)
 * **Atores:** Usuário Autenticado
-* **Sumário:** Permite ao usuário selecionar sua preferência visual entre Tema Claro (`LIGHT`) e Tema Escuro (`DARK`).
+* **Sumário:** Permite ao usuário alternar a aparência visual completa do aplicativo entre Tema Claro (`LIGHT`) e Tema Escuro (`DARK`).
 * **Pré-condições:** Estar autenticado no aplicativo.
-* **Pós-condições:** A preferência de tema é persistida no perfil do usuário e a interface se adapta imediatamente.
+* **Pós-condições:** A preferência de tema é persistida no perfil do usuário e a interface se adapta dinamicamente via `ThemeContext`.
 * **Fluxo Principal:**
   1. O usuário acessa a aba "Perfil".
   2. Na seção "Tema preferido", o usuário clica em "Claro" ou "Escuro".
-  3. O sistema salva a escolha no perfil do usuário.
-  4. A paleta de cores e o fundo do aplicativo são ajustados instantaneamente.
+  3. O sistema salva a escolha no perfil do usuário no `AsyncStorage`.
+  4. O `ThemeContext` recomputa dinamicamente a paleta de cores:
+     * **Fundo da aplicação:** `#0B0F19` (Escuro) / `#F7F8FC` (Claro);
+     * **Cabeçalho e Cartões:** `#171E2E` e bordas `#283347` (Escuro) / `#FFFFFF` e bordas `#E2E8F0` (Claro);
+     * **Textos e Títulos:** `#F1F5F9` (Escuro) / `#1E293B` (Claro);
+     * **Campos de Formulário (Inputs):** `#0F172A` e bordas `#334155` (Escuro) / `#F8FAFC` e bordas `#CBD5E1` (Claro);
+     * **Seletores e Menus:** `#1E293B` e ativos `#312E81` (Escuro) / `#FFFFFF` e ativos `#EEF2FF` (Claro);
+     * **Barra de Status do Sistema (`StatusBar`):** Ícones brancos (`light`) no tema Escuro e ícones escuros (`dark`) no tema Claro.
+  5. A interface completa é renderizada com a nova aparência imediatamente sem recarregar o app.
 * **Exceções:**
   * Nenhuma.
 
@@ -825,10 +842,18 @@ sequenceDiagram
   App->>Storage: Grava nova senha no cadastro do usuário
   App-->>User: Alerta de Sucesso: "Sua senha foi atualizada com sucesso"
 
-  Note over User,App: RF11 - Recuperação de Conta
-  User->>App: Clica em "Recuperar conta por e-mail"
-  App->>Storage: Registra data/hora da solicitação de recuperação
-  App-->>User: Exibe instruções simuladas com e-mail de destino
+  Note over User,App: RF11 - Recuperação de Conta e Redefinição de Senha
+  User->>App: Na tela de Login, clica em "Esqueci minha senha"
+  User->>App: Digita e-mail cadastrado e clica em "Enviar link de recuperação"
+  App->>Storage: Verifica se o e-mail existe
+  App->>Storage: Registra token de recuperação e timestamp
+  App-->>User: Alerta: "Link gerado: https://synple.app/redefinir-senha?token=..."
+  App->>App: Abre formulário de nova senha
+  User->>App: Informa nova senha e confirmação
+  User->>App: Clica em "Redefinir senha e salvar"
+  App->>Storage: Grava nova senha no cadastro do usuário
+  App-->>User: Alerta: "Senha redefinida com sucesso! Faça login para continuar."
+  App->>App: Retorna ao Login preenchido para entrar
 
   Note over User,App: RF12 - Alteração de Dados Pessoais
   User->>App: Altera Nome, E-mail e digita novo Telefone
@@ -837,10 +862,11 @@ sequenceDiagram
   App->>Storage: Salva nome, e-mail e telefone formatado
   App-->>User: Alerta: "Suas informações pessoais foram alteradas"
 
-  Note over User,App: RF13 - Definir Tema Preferido
-  User->>App: Clica em "Escuro" (ou "Claro")
-  App->>Storage: Persiste tema no perfil do usuário
-  App-->>User: Estilos e paleta do app atualizados imediatamente
+  Note over User,App: RF13 - Definir Tema Preferido (Claro / Escuro)
+  User->>App: Na aba "Perfil", clica em "Escuro" (ou "Claro")
+  App->>Storage: Persiste a preferência no perfil do usuário
+  App->>App: ThemeContext recalcula e injeta tokens de estilo
+  App-->>User: Fundo, cabeçalho, cartões, menus, inputs e StatusBar adaptam-se instantaneamente
 ```
 
 ### 6.5 Módulo 5: Informações, Subsistemas e Operações do Sistema (RF14, RF15, RF16, RF17, RF18)
