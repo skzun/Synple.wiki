@@ -4,7 +4,7 @@ Para facilitar a avaliação prática pelo professor e equipe, o aplicativo **Sy
 
 ---
 
-## 👥 Contas Pré-Configuradas
+## Contas Pré-Configuradas
 
 | Papel / Perfil | Nome | E-mail de Login | Senha de Acesso | Permissões / Escopo |
 | :--- | :--- | :--- | :--- | :--- |
@@ -16,7 +16,7 @@ Para facilitar a avaliação prática pelo professor e equipe, o aplicativo **Sy
 
 ---
 
-## 🚀 Roteiro de Testes Recomendado
+## Roteiro de Testes Recomendado
 
 Para conferir todos os requisitos do sistema:
 
