@@ -4,7 +4,7 @@ A arquitetura do Synple foi desenhada para garantir o cumprimento do requisito "
 
 ---
 
-## 📱 Frontend - Mobile
+## Frontend - Mobile
 * **Framework:** Expo (React Native) — Simplifica a configuração e o build cross-platform (iOS/Android).
 * **Linguagem:** JavaScript (ES6+).
 * **Navegação:** React Navigation 7.x (Stack + Bottom Tabs).
@@ -22,11 +22,11 @@ A arquitetura do Synple foi desenhada para garantir o cumprimento do requisito "
 
 ---
 
-## ⚖️ Decisão Arquitetural: PostgreSQL vs. MongoDB
+## Decisão Arquitetural: PostgreSQL vs. MongoDB
 
 Um questionamento comum na concepção do sistema foi a escolha entre banco de dados relacional (SQL) ou documental (NoSQL):
 
-| Critério de Comparação | PostgreSQL (Escolhido) 🏆 | MongoDB (NoSQL) |
+| Critério de Comparação | PostgreSQL (Escolhido) | MongoDB (NoSQL) |
 | :--- | :--- | :--- |
 | **Integridade Referencial** | **Excelente:** Chaves estrangeiras com `ON DELETE CASCADE` garantem que reuniões e comissões não fiquem órfãs se um usuário for desativado. | Frágil: Requer validação manual na camada da aplicação, sujeito a inconsistências. |
 | **Transações ACID** | Nativas e completas para agendamento concorrente (evita conflito de horário em reuniões simultâneas). | Suportadas em versões recentes, mas com maior sobrecarga de recursos. |
@@ -36,13 +36,13 @@ Um questionamento comum na concepção do sistema foi a escolha entre banco de d
 
 ---
 
-## 🐳 Infraestrutura & Custo Zero
+## Infraestrutura & Custo Zero
 * **Ambiente de Desenvolvimento:** Baseado inteiramente em **Docker**, utilizando **Docker Compose** para orquestrar os contêineres da aplicação backend e do banco de dados PostgreSQL de forma isolada e reproduzível.
 * **Exposição Segura:** Cloudflare Tunnel para gerar endpoints HTTPS apontando para o ambiente Docker local sem necessidade de IP público fixo ou abertura de portas no roteador.
 
 ---
 
-## 🛡️ Requisitos Não Funcionais
+## Requisitos Não Funcionais
 * **Segurança (RNF01, RNF02):** Hash Bcrypt para senhas, tokens de sessão com expiração configurável, sanitização contra SQL Injection e sanitização de dados no app.
 * **Disponibilidade (RNF03):** Capacidade offline de visualização da agenda e perfis através de cache local.
 * **Desempenho (RNF04):** Respostas de API em menos de 500ms e cold start do aplicativo inferior a 2 segundos.
