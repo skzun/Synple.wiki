@@ -13,7 +13,7 @@ A arquitetura do Synple foi desenhada para garantir o cumprimento do requisito "
 
 ---
 
-## ⚙️ Backend - API (Node.js)
+## Backend - API (Node.js)
 * **Runtime & Framework:** Node.js 22 LTS + Express.js 5.
 * **Banco de Dados:** **PostgreSQL 16**.
 * **ORM:** Sequelize / Prisma para mapeamento objeto-relacional com tipagem estrita.
