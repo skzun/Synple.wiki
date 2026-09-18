@@ -4,7 +4,7 @@ A estabilidade do sistema Synple é comprovada através de automação e testes 
 
 ---
 
-## 🧪 Suíte de Testes Automatizados Implementada
+## Suíte de Testes Automatizados Implementada
 
 No diretório `Synple/mobile/test/validation.test.js`, o projeto conta com uma suíte de testes automatizados cobrindo as regras críticas de entrada de dados do Incremento 1:
 
@@ -33,6 +33,6 @@ node test/validation.test.js
 
 ---
 
-## 📚 Próximas Camadas de Teste Planejadas
+## Próximas Camadas de Teste Planejadas
 * **Testes de Integração Backend (Supertest):** Validação de endpoints HTTP do Express e persistência no PostgreSQL.
 * **Testes de Componentes (React Native Testing Library):** Renderização de telas com alternância de tema e verificação de acessibilidade.
