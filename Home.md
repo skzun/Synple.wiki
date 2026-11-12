@@ -1,37 +1,31 @@
-# Bem-vindo à Wiki do Synple 
+# Synple — documentação do projeto
 
-O **Synple** é um aplicativo mobile nativo (Android e iOS) para gerenciamento e agendamento de reuniões. A motivação central do projeto é oferecer uma alternativa de código aberto (*open-source*) e totalmente gratuita (com custo zero de operação para o cliente final) aos gigantes proprietários do mercado. 
+Aplicativo de gestão de organizações, comissões e reuniões, com presença, atas, votações e relatório individual. Versão configurada do mobile: **2.0.0**. Revisão documental: **12/11/2026**.
 
-O sistema visa combater a complexidade de implantação de outras ferramentas, entregando uma interface extremamente simples, fluida, acessível e com suporte a temas Claro e Escuro.
+O aplicativo utiliza uma API Node.js e PostgreSQL. Login, consultas e alterações precisam desses serviços em execução. A versão configurada não comprova que o APK instalado seja dessa versão.
 
----
+## Comece aqui
 
-## Sumário da Documentação
+- [Instalar e iniciar o app](Como-executar)
+- [Manual do usuário](Manual-do-usuario)
+- [Login com Google](Login-com-Google)
+- [E-mail e recuperação](Email-e-Recuperacao)
+- [Contas e demonstração](Usuarios-de-Teste)
 
-Navegue pelas páginas abaixo para entender todas as diretrizes, arquitetura e especificações do projeto:
+## Entrega acadêmica
 
-1. **[Incremento 1 — Especificação Completa](Incremento-1):**
-   - Diagrama de Casos de Uso
-   - Descrição dos Requisitos Funcionais (RF01 ao RF18) no formulário padrão
-   - Diagrama de Classes e Dicionário de Dados
-   - Diagrama Relacional e Dicionário de Dados (PostgreSQL)
-   - Requisitos Não Funcionais (Segurança, Usabilidade, Performance, Confiabilidade)
-   - Diagramas de Sequência completos
-2. **[Guia de Demonstração e Usuários de Teste](Usuarios-de-Teste):**
-   - 3 Contas pré-configuradas (Administrador e Membros) para avaliação imediata
-   - Roteiro passo a passo para testar login, recuperação de senha, tema e comissões
-3. **[Guia de Interface e UX](Interface-e-UX):**
-   - Identidade visual, paleta de cores e arquitetura do Tema Claro e Escuro
-4. **[Arquitetura e Tecnologias](Arquitetura-e-Tecnologias):**
-   - Stack tecnológica (React Native + Expo, Node.js + Express, PostgreSQL)
-   - Análise de decisão técnica: PostgreSQL vs. MongoDB
-   - Infraestrutura com Docker e Cloudflare Tunnel
-5. **[Testes e Garantia de Qualidade](Testes):**
-   - Suíte de testes automatizados com 100% de aprovação (validação de dados, telefone, CNPJ e senha)
-6. **[Padrões de Código e Versionamento](Padroes-de-Codigo):**
-   - Convenções de nomenclatura e Conventional Commits
-7. **[Análise de Mercado e Oportunidades](Analise-de-Mercado):**
-   - Comparativo com Calendly, Doodle e Google Agenda
+- [Solicitações do professor e situação de atendimento](Solicitacoes-do-professor)
+- [Matriz dos 49 requisitos](Rastreabilidade)
+- [Incremento 1: requisitos, casos de uso e RNFs](Incremento-1)
+- [Incremento 2: reuniões, presença e atas](Incremento-2)
+- [Incremento 3: votações, relatório e manual](Incremento-3)
+- [Diagramas da entrega definitiva](Diagramas), [classes](Dicionario-de-Classes) e [banco de dados](Dicionario-do-Banco)
+- [Interfaces](Interface-e-UX), [arquitetura](Arquitetura-e-Tecnologias), [padrões de código](Padroes-de-Codigo) e [análise de mercado](Analise-de-Mercado)
+- [Testes e evidências atuais](Testes) e [validação em aparelhos](Validacao-em-Aparelhos)
+- [Estado atual e pendências](Estado-atual-e-pendencias)
 
----
-**Origem do Nome:** Fusão de *Synchronization* (Sincronia) e *People* (Pessoas). A sonoridade remete a "Simples", o pilar central da nossa proposta de valor.
+## Manutenção
+
+Os documentos técnicos ficam em `BRTPDS2/docs`; o código em `BRTPDS2/Synple`. A Wiki é uma publicação dessas fontes, com orientações operacionais e uma revisão do estado atual. Consulte o [mapa de pastas](Organizacao-do-Projeto).
+
+Referência do código revisado: [a1527826c1b660775a7a5ac7f142f0530f9e1221](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/). Resultados de verificações anteriores têm suas próprias datas e não substituem validação da versão instalada. A documentação não declara aceite institucional, testes físicos ou entrevistas ainda não registrados.

@@ -1,48 +1,37 @@
-# Arquitetura e Tecnologias
+> Referência documental do código a152782, com erratas editoriais desta revisão. Para alterações recentes e limites de validação, consulte [Estado atual e pendências](Estado-atual-e-pendencias).
 
-A arquitetura do Synple foi desenhada para garantir o cumprimento do requisito "custo zero", utilizando tecnologias de ponta, 100% gratuitas e open-source.
+# Documentação técnica — Synple
 
----
+Revisão consolidada: 06/11/2026. A referência técnica é a [especificação principal](Incremento-1), complementada pelo [Incremento 3](Incremento-3). Esta página funciona como índice operacional.
 
-## Frontend - Mobile
-* **Framework:** Expo (React Native) — Simplifica a configuração e o build cross-platform (iOS/Android).
-* **Linguagem:** JavaScript (ES6+).
-* **Navegação:** React Navigation 7.x (Stack + Bottom Tabs).
-* **UI & Estilização Dinâmica:** Design System próprio acoplado ao `ThemeContext` para alternância reativa e instantânea entre **Tema Claro** e **Tema Escuro**.
-* **Armazenamento Local & Cache:** `react-native-mmkv` / `AsyncStorage` para persistência offline de credenciais e preferências.
+## Estrutura implementada
 
----
+- mobile: Expo58/React Native0.88, JavaScript, componentes próprios, API cliente, cache sanitizado e sessão protegida quando disponível.
+- backend: Express4/Node22, pg/SQL parametrizado, bcryptjs, Google OAuth, SMTP e PDFKit.
+- PostgreSQL16: esquema/migrações idempotentes e volume Docker persistente.
+- scripts: detecção de IP, inicialização e dois túneis de desenvolvimento.
 
-## Backend - API (Node.js)
-* **Runtime & Framework:** Node.js 22 LTS + Express.js 5.
-* **Banco de Dados:** **PostgreSQL 16**.
-* **ORM:** Sequelize / Prisma para mapeamento objeto-relacional com tipagem estrita.
-* **Autenticação & Segurança:** Tokens JWT assinados com RSA/HMAC, senhas criptografadas com **Bcrypt** (fator de custo 10).
-* **Validação:** Schemas Zod para sanitização de payloads HTTP.
+Android7/API24+ e iOS16.4+. [Todas as versões declaradas/resolvidas](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/tecnologias-versoes.md). Não há Sequelize, JWT de sessão ou autenticação por senha no AsyncStorage.
 
----
+## Contratos atuais
 
-## Decisão Arquitetural: PostgreSQL vs. MongoDB
+Todas as rotas privadas exigem sessão; a identidade vem do token. Snapshot é filtrado por sessão/vínculo/histórico. Cadastro local exige código de ativação por e-mail; Google exige e-mail verificado. Recuperação usa código de seis dígitos, hash e expiração, não link simulado. A redefinição de senha exige pelo menos oito caracteres; consulte as pendências atuais para as demais divergências.
 
-Um questionamento comum na concepção do sistema foi a escolha entre banco de dados relacional (SQL) ou documental (NoSQL):
+Tema é funcionalidade do perfil: users.theme=LIGHT/DARK, confirmado pela API e refletido no cache JSON da chave @synple:incremento-1. SecureStore usa synple.session.v1 para token protegido. Nenhum desses mecanismos é garantia universal de funcionamento offline; reabertura precisa validar a sessão online.
 
-| Critério de Comparação | PostgreSQL (Escolhido) | MongoDB (NoSQL) |
-| :--- | :--- | :--- |
-| **Integridade Referencial** | **Excelente:** Chaves estrangeiras com `ON DELETE CASCADE` garantem que reuniões e comissões não fiquem órfãs se um usuário for desativado. | Frágil: Requer validação manual na camada da aplicação, sujeito a inconsistências. |
-| **Transações ACID** | Nativas e completas para agendamento concorrente (evita conflito de horário em reuniões simultâneas). | Suportadas em versões recentes, mas com maior sobrecarga de recursos. |
-| **Modelagem de Domínio** | Altamente estruturada (Usuários $\leftrightarrow$ Comissões $\leftrightarrow$ Reuniões $\leftrightarrow$ Convites). | Flexível, mas gera duplicação de dados e desnormalização excessiva. |
-| **Consultas Analíticas** | `JOINs` otimizados para relatórios de presença e métricas de comissões. | Pipelines de agregação mais complexos para relacionamentos M:N. |
-| **Conclusão** | **Ideal para sistemas de agendamento corporativo e acadêmico.** | Melhor para logs, mensagens não estruturadas ou catálogos dinâmicos. |
+Biometria confirma a liberação local da sessão e o formulário de perfil; não é prova biométrica validada pelo backend. E-mail de acesso é somente leitura nesse formulário. Sem biometria disponível, a edição pelo fluxo atual não avança.
 
----
+Sistema mostra marco persistido da instalação, início do processo, uptime e consulta real ao banco. Não reinicia processos nem restaura backup. Limpar cache e sair preserva o PostgreSQL. A tabela system_subsystems é legado, não monitor de disponibilidade.
 
-## Infraestrutura & Custo Zero
-* **Ambiente de Desenvolvimento:** Baseado inteiramente em **Docker**, utilizando **Docker Compose** para orquestrar os contêineres da aplicação backend e do banco de dados PostgreSQL de forma isolada e reproduzível.
-* **Exposição Segura:** Cloudflare Tunnel para gerar endpoints HTTPS apontando para o ambiente Docker local sem necessidade de IP público fixo ou abertura de portas no roteador.
+Reuniões/atas usam transações, presença do servidor, conjunto fixado de aprovadores e voto por versão. PDF usa HEAD autenticado e ticket curto ligado à sessão/rota; não tem assinatura digital nem altera a ata. [Incremento2](Incremento-2).
 
----
+Votações independentes da ata permitem ao coordenador/proprietário abrir e encerrar perguntas de escolha única; participantes com entrada registrada podem votar enquanto a votação estiver aberta. O relatório individual consulta apenas presenças da sessão autenticada. O manual de utilização também está disponível no aplicativo.
 
-## Requisitos Não Funcionais
-* **Segurança (RNF01, RNF02):** Hash Bcrypt para senhas, tokens de sessão com expiração configurável, sanitização contra SQL Injection e sanitização de dados no app.
-* **Disponibilidade (RNF03):** Capacidade offline de visualização da agenda e perfis através de cache local.
-* **Desempenho (RNF04):** Respostas de API em menos de 500ms e cold start do aplicativo inferior a 2 segundos.
+## Guias e evidências
+
+- [Como iniciar e preparar outro computador](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/README.md), [Docker](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/guias/COMO_RODAR_DOCKER.md), [tutorial do app](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/guias/GUIA_USO_E_INICIALIZACAO.md).
+- [Google](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/guias/LOGIN_COM_GOOGLE.md), [SMTP/recuperação](Email-e-Recuperacao).
+- [Dicionário físico completo](Dicionario-do-Banco), [classes/operações](Dicionario-de-Classes), [diagramas](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/Diagramas_Casos_de_Uso.md).
+- [Resultados da revisão de código](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/VERIFICACAO_CORRECOES.md), [verificação documental](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/VERIFICACAO_DOCUMENTACAO.md).
+
+O boot normal aplica migrações e preserva senhas, sem seed automático. Novos módulos de biometria/SecureStore exigem novo development build; alterações só de PDF não devem ser confundidas com essa atualização. Túnel temporário não é hospedagem estável. Os limites de autorização, validação, cascatas e retenção estão na seção11 da especificação, sem prometer proteções não implementadas.

@@ -1,38 +1,32 @@
-# Testes e Garantia de Qualidade
+# Testes e evidências
 
-A estabilidade do sistema Synple é comprovada através de automação e testes de regras de negócio, formatação de dados e componentes.
+Execução em 12/11/2026 no checkout `a1527826c1b660775a7a5ac7f142f0530f9e1221`. Resultados desta revisão:
 
----
+| Verificação | Resultado |
+| --- | --- |
+| `npm --prefix mobile test` em Synple | 28 passaram; zero falhas |
+| `npm --prefix backend test` em Synple | 51 passaram; zero falhas; PostgreSQL acessível, schemas temporários |
+| `node scripts/check-source.cjs` | Sem referências livres inesperadas |
+| `node scripts/validate-documentation.cjs` antes de atualizar Wiki | 42 documentos, 884 referências, 49 RFs, 33 pares fonte/SVG e 131 colunas aprovados |
 
-## Suíte de Testes Automatizados Implementada
+O acesso ao banco foi permitido para a execução dos testes. O erro anterior EACCES era restrição de acesso do ambiente de ferramentas e não demonstrava, por si só, PostgreSQL parado. As suítes de banco usam schemas próprios e não dependem de criar contas demo na instalação do usuário; e-mails são simulados nos testes.
 
-No diretório `Synple/mobile/test/validation.test.js`, o projeto conta com uma suíte de testes automatizados cobrindo as regras críticas de entrada de dados do Incremento 1:
+## Cobertura observada
 
-### Casos de Teste Ativos
+- Mobile: campos, máscara, períodos, convidados, presença/atas, cache sem credenciais, módulos nativos ausentes e preflight de PDF.
+- Backend: autorização e sessão, recuperação/ativação, migração repetível, gestão de membros, presença e atas transacionais, versões/unanimidade, PDFs, anexos e votações.
+- Votação: voto único/alterável, opção válida, presença exigida, encerramento concorrente, preservação de resultados e relatório derivado da sessão.
 
-| Teste | Escopo | Entrada | Resultado Esperado | Status |
-| :--- | :--- | :--- | :--- | :---: |
-| **01** | Formatação de Telefone Celular | `31999998888` | `(31) 99999-8888` | ✅ Aprovado |
-| **02** | Formatação de Telefone Fixo | `3133334444` | `(31) 3333-4444` | ✅ Aprovado |
-| **03** | Validação de Telefone Inválido | `12345` (incompleto) | Rejeição amigável | ✅ Aprovado |
-| **04** | Formatação de CNPJ | `12345678000195` | `12.345.678/0001-95` | ✅ Aprovado |
-| **05** | Validação de CNPJ Inválido | `123` (incompleto) | Rejeição amigável | ✅ Aprovado |
-| **06** | Senha Válida | `Admin@123` | Aceita com sucesso | ✅ Aprovado |
-| **07** | Senha Sem Letra Maiúscula | `admin@123` | Rejeitada (exige maiúscula) | ✅ Aprovado |
-| **08** | Senha Sem Caractere Especial | `Admin123` | Rejeitada (exige símbolo) | ✅ Aprovado |
-| **09** | Senha Curta | `Ad@1` (< 6 caracteres) | Rejeitada (tamanho mínimo) | ✅ Aprovado |
-| **10** | Validação de E-mail | Formatos válidos vs. inválidos | Rejeição de formatos anômalos | ✅ Aprovado |
+## Como reproduzir
 
-### Como Executar os Testes Localmente
+Com dependências instaladas e banco de teste acessível pelas variáveis de backend, na pasta Synple:
 
-No terminal, na pasta `Synple/mobile`:
-```bash
-node test/validation.test.js
+```powershell
+npm test
+node scripts/check-source.cjs
+node scripts/validate-documentation.cjs
 ```
-*Resultado obtido:* `✔ 10 tests passed (100% success rate)`.
 
----
+Use banco de desenvolvimento/teste com permissão para schemas temporários. Registre data, revisão, comandos, saídas e limitações. Não alterar contas reais para satisfazer testes.
 
-## Próximas Camadas de Teste Planejadas
-* **Testes de Integração Backend (Supertest):** Validação de endpoints HTTP do Express e persistência no PostgreSQL.
-* **Testes de Componentes (React Native Testing Library):** Renderização de telas com alternância de tema e verificação de acessibilidade.
+Não foram realizados nesta revisão build/instalação de APK ou IPA, testes visuais no celular, OAuth real, entrega SMTP real, biometria ou ensaio de desempenho. As últimas mudanças de acesso sem convite e fusos de Dia todo precisam de testes específicos. Consulte [Pendências](Estado-atual-e-pendencias) e o [roteiro físico](Validacao-em-Aparelhos). Relatórios anteriores permanecem acessíveis em [Verificação do incremento 3](Verificacao-Incremento-3), com suas datas e condições.

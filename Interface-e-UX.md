@@ -1,31 +1,22 @@
-# Guia de Interface e UX
+> Referência documental do código a152782, com erratas editoriais desta revisão. Para alterações recentes e limites de validação, consulte [Estado atual e pendências](Estado-atual-e-pendencias).
 
-O aplicativo aplica a filosofia de Clean Design, reduzindo a carga cognitiva e focando na agilidade do usuário.
+# Contrato das interfaces do Synple
 
-## Identidade Visual
+As telas implementadas em `mobile/src/screens` são a referência executável. Este documento descreve estrutura e estados para revisão; não representa teste com usuários.
 
-**Logotipo:** Baseado em um Diagrama de Venn (dois círculos minimalistas sobrepostos com um "S" na interseção).
+| Tela | Estrutura principal | Estados obrigatórios |
+| --- | --- | --- |
+| Login | Marca, e-mail/senha, Google, recuperação, acesso a código de ativação | Campo inválido, enviando, credencial recusada, API indisponível, conta pendente |
+| Cadastro/ativação | Nome, e-mail, telefone, senha/confirmar; código e reenvio em etapa separada | E-mail duplicado, senha curta, SMTP indisponível, código inválido/expirado, ativado |
+| Organizações | Pesquisa, cartões com nome/CNPJ/situação e ação contextual | Lista vazia, solicitação pendente, convite recebido com aceitar/recusar, membro aprovado |
+| Minha organização | Dados básicos, membros, convite por e-mail, transferência de propriedade | Sem permissão, conflito de CNPJ/nome, alvo não cadastrado, transferência confirmada |
+| Comissões | Seleção de comissão, cadastro/edição, situação e integrantes | Criando, indisponível, histórico preservado, um coordenador, transferência de coordenação |
+| Reuniões | Agendamento, convite, presença, ata, aprovação e PDF | Sem convite, aceito/recusado, presente/ausente, rascunho/revisão/aprovado, conflito de versão |
+| Perfil | Nome, e-mail verificado somente leitura, telefone, senha e tema | Biometria pendente/cancelada, erro de rede, senha incorreta, confirmação do servidor |
+| Sistema | Data da instalação, estado real, versões, uptime, latência, contadores, limpar cache | Acesso exclusivo de administrador, falha de consulta, banco indisponível |
 
-**Paleta de Cores:**
-* 🔵 **Azul Índigo (`#4F46E5`):** Cor primária (Sincronia/Confiança). Usada em botões de ação e abas ativas.
-* 🟢 **Verde Menta (`#10B981`):** Cor de acento (Ação). Usada em ícones de sucesso e botões flutuantes (FAB).
-* ⚪ **Branco Gelo (`#F8FAFC`):** Fundo das telas, reduzindo cansaço visual.
-* ⚫ **Cinza Carvão (`#1E293B`):** Textos principais e títulos.
+Fluxo de cadastro: Cadastro → envio de e-mail → Código de ativação → Login. Fluxo Google: development build → provedor → validação no backend → sessão. Fluxo de convite: proprietário → conta ativa → destinatário aceita/recusa → vínculo aprovado/rejeitado.
 
-**Tipografia:**
-* Títulos: **Poppins**.
-* Corpo de Texto: **Inter** ou **Roboto**.
+Claro/escuro usam `ThemeContext` e `getThemeStyles`. O login acompanha o sistema operacional, e o perfil autenticado usa a preferência persistida. A área rolável e o teclado devem manter o campo focado visível. Evitar acrescentar painéis e tabelas densas a telas pequenas; apresentar uma ação principal por contexto.
 
-## Padrões de Telas e Navegação
-
-1. **Bottom Tabs:** Quatro abas principais (Início, Calendário, Nova Reunião, Perfil).
-2. **Regra dos 3 Cliques:** O fluxo principal de iniciar o agendamento de uma reunião não deve exigir mais que três interações a partir do Dashboard.
-3. **Agendamento:** Horários livres ficam em Azul Índigo; horários conflitantes assumem tom cinza inativo.
-4. **Feedback:** Erros utilizam cores quentes suaves (laranja/vermelho claro) para não gerar ansiedade.
-
-## Suporte a Tema Claro e Escuro (Dynamic ThemeContext)
-
-O Synple disponibiliza suporte nativo e reativo a **Tema Claro (`LIGHT`)** e **Tema Escuro (`DARK`)**:
-* **Tema Claro:** Superfície `#F7F8FC`, cartões `#FFFFFF`, tipografia `#1E293B` e barra de status do sistema com ícones escuros.
-* **Tema Escuro:** Superfície `#0B0F19` (Slate profundo), cartões e cabeçalho `#171E2E` (bordas `#283347`), tipografia `#F1F5F9`, inputs `#0F172A` e barra de status do sistema com ícones claros (`light`).
-* A alternância é selecionável pelo usuário em **Perfil -> Tema preferido** e persiste localmente no dispositivo.
+As evidências visuais finais devem registrar os estados acima em Android e iOS. A avaliação de aparência e facilidade de uso depende da execução com pessoas, não apenas da existência de componentes React Native.
