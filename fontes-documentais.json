@@ -1,5 +1,5 @@
 {
-  "revision": "cddee7c4e160a6d576e10dd8a6257fc6e9db9130",
+  "revision": "0404e4322e01ab320a4a1cfd3d40a6dbcabc7846",
   "pages": [
     {
       "page": "Incremento-1",
@@ -79,7 +79,7 @@
     {
       "page": "Estado-atual-e-pendencias",
       "source": "Synple/scripts/wiki-pages/Estado-atual-e-pendencias.md",
-      "sha256": "7cdf0cf9fb4aadd7a74a44ae4ccb476f55c2b49899b1189e120c20651e164ca0"
+      "sha256": "f4af21a3511d46adf37ef3c99f6c2fb6e2fc94261a7d34e192cbf15b68773aef"
     },
     {
       "page": "Home",
@@ -104,12 +104,12 @@
     {
       "page": "Solicitacoes-do-professor",
       "source": "Synple/scripts/wiki-pages/Solicitacoes-do-professor.md",
-      "sha256": "88f4cfbc1d6c2758b44ec48b404cf4305e0c55cc6684f2e965f8c4099cf67c40"
+      "sha256": "e952762bfd1d91c11b8b281476ef3b90d229ff0a05451171da2a8d2c86fb4c77"
     },
     {
       "page": "Testes",
       "source": "Synple/scripts/wiki-pages/Testes.md",
-      "sha256": "69503df7189e917dfc8a01d99ce631bc8aea7329bf8916be2891ad25cb365441"
+      "sha256": "2320408f5157245b6fb184ae74028318c8a1a3d7ff1791226c79740d52d1877f"
     },
     {
       "page": "Usuarios-de-Teste",

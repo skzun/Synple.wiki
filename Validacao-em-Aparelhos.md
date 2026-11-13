@@ -1,4 +1,4 @@
-> Referência documental do código cddee7c, com erratas editoriais desta revisão. Para alterações recentes e limites de validação, consulte [Estado atual e pendências](Estado-atual-e-pendencias).
+> Referência documental do código 0404e43, com erratas editoriais desta revisão. Para alterações recentes e limites de validação, consulte [Estado atual e pendências](Estado-atual-e-pendencias).
 
 # Roteiro de aceite em Android e iOS
 

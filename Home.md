@@ -28,4 +28,4 @@ O aplicativo utiliza uma API Node.js e PostgreSQL. Login, consultas e alteraçõ
 
 Os documentos técnicos ficam em `BRTPDS2/docs`; o código em `BRTPDS2/Synple`. A Wiki é uma publicação dessas fontes, com orientações operacionais e uma revisão do estado atual. Consulte o [mapa de pastas](Organizacao-do-Projeto).
 
-Referência do código revisado: [cddee7c4e160a6d576e10dd8a6257fc6e9db9130](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/). Resultados de verificações anteriores têm suas próprias datas e não substituem validação da versão instalada. A documentação não declara aceite institucional, testes físicos ou entrevistas ainda não registrados.
+Referência do código revisado: [0404e4322e01ab320a4a1cfd3d40a6dbcabc7846](https://github.com/skzun/BRTPDS2/blob/0404e4322e01ab320a4a1cfd3d40a6dbcabc7846/). Resultados de verificações anteriores têm suas próprias datas e não substituem validação da versão instalada. A documentação não declara aceite institucional, testes físicos ou entrevistas ainda não registrados.
