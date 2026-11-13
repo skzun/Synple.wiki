@@ -1,4 +1,4 @@
-> Referência documental do código a152782, com erratas editoriais desta revisão. Para alterações recentes e limites de validação, consulte [Estado atual e pendências](Estado-atual-e-pendencias).
+> Referência documental do código cddee7c, com erratas editoriais desta revisão. Para alterações recentes e limites de validação, consulte [Estado atual e pendências](Estado-atual-e-pendencias).
 
 # Especificação principal de engenharia de software — Synple
 
@@ -10,11 +10,11 @@ Esta revisão substitui integralmente a especificação anterior. Não descreve 
 
 | Fonte | Uso nesta especificação |
 | --- | --- |
-| [App.js](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/Synple/mobile/App.js), [telas](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/Synple/mobile/src/screens) e [API cliente](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/Synple/mobile/src/services/api.js) | Nomes de campos/ações, validações locais e tratamento de respostas |
-| [Rotas Express](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/Synple/backend/src/routes), [segurança](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/Synple/backend/src/services/security.js) e [autorização](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/Synple/backend/src/services/authorization.js) | Contrato HTTP, identidade, permissões e regras executadas |
-| [DDL](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/Synple/backend/src/db/schema.sql) | Estrutura física e restrições efetivamente existentes |
-| [Versions](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/tecnologias-versoes.md) | Manifests e versões resolvidas no lockfile, incluindo dependências diretas |
-| [Verificação das correções](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/VERIFICACAO_CORRECOES.md) | Execuções anteriores identificadas: 35 testes backend, 23 mobile e exportações; não são testes novos desta revisão documental |
+| [App.js](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/Synple/mobile/App.js), [telas](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/Synple/mobile/src/screens) e [API cliente](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/Synple/mobile/src/services/api.js) | Nomes de campos/ações, validações locais e tratamento de respostas |
+| [Rotas Express](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/Synple/backend/src/routes), [segurança](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/Synple/backend/src/services/security.js) e [autorização](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/Synple/backend/src/services/authorization.js) | Contrato HTTP, identidade, permissões e regras executadas |
+| [DDL](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/Synple/backend/src/db/schema.sql) | Estrutura física e restrições efetivamente existentes |
+| [Versions](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/tecnologias-versoes.md) | Manifests e versões resolvidas no lockfile, incluindo dependências diretas |
+| [Verificação das correções](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/VERIFICACAO_CORRECOES.md) | Execuções anteriores identificadas: 35 testes backend, 23 mobile e exportações; não são testes novos desta revisão documental |
 | Enunciado do incremento 2, identificado na documentação anterior como slides 4–10 da apresentação f2b56f41bcb6-5d9f38abce32442c931a4ff49a379768.pptx | Origem declarada das funcionalidades de reunião; o arquivo original não está sendo apresentado como revalidado nesta revisão |
 
 IDs RF01–RF18 foram preservados para rastrear a entrega anterior; RF16–RF18 agora descrevem o que existe no aplicativo, sem alegar reinício/setup/reset reais. RF19–RF28 explicitam contas/sessão/convites e gestão antes misturados a outros fluxos. RF02.01–RF02.10 pertencem ao incremento 2: o ponto faz parte do identificador e não os confunde com RF02.
@@ -25,9 +25,9 @@ Cada ficha registra ator, gatilho, pré/pós-condições, fluxo, exceções, dad
 
 Cliente Expo SDK 58/React Native 0.88/React 19.3, JavaScript, componentes próprios; API Express 4/Node 22, SQL parametrizado com pg e PostgreSQL 16. Não há ORM Sequelize nem classes JavaScript de entidade declaradas. O modelo de classes abaixo é de análise/projeto; operações de módulos são identificadas separadamente. Requisitos e rastreabilidade do Incremento 3 estão em [documento complementar](Incremento-3).
 
-Android mínimo 7/API 24; iOS mínimo 16.4; Node mínimo 22.13. [Tabela completa de tecnologias](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/tecnologias-versoes.md). Faixa semver do manifest, versão do lockfile e versão do processo/imagem são coisas distintas; tags Docker e CLI latest não fixam patch. A compatibilidade declarada não comprova teste em todos os aparelhos.
+Android mínimo 7/API 24; iOS mínimo 16.4; Node mínimo 22.13. [Tabela completa de tecnologias](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/tecnologias-versoes.md). Faixa semver do manifest, versão do lockfile e versão do processo/imagem são coisas distintas; tags Docker e CLI latest não fixam patch. A compatibilidade declarada não comprova teste em todos os aparelhos.
 
-![Implantação atual](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/implantacao.svg?raw=true)
+![Implantação atual](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/implantacao.svg?raw=true)
 
 API: EXPO_PUBLIC_API_URL tem precedência; há fallback de endereço por ambiente em api.js/network.json e detecção do IP local. O túnel Expo expõe Metro, não a API. O script tunnel abre também Cloudflare para a API. Em produção exige-se HTTPS e endereço estável; quick tunnel muda ao reiniciar e depende do computador ligado.
 
@@ -52,6 +52,8 @@ Exemplo fictício de preferência em snapshot/cache: { "users": [{ "id": "uuid-d
 | Administrador do sistema | system_role=SYSTEM_ADMIN, para gestão sistêmica e dados operacionais |
 | Proprietário da organização | organizations.owner_id; papel contextual, transferível, não equivale a SYSTEM_ADMIN |
 | Coordenador de comissão | commission_members.role=COORDINATOR; gestor contextual da reunião junto ao proprietário |
+| Presidente da comissão | Nome usado nos slides do Incremento 3 para quem gerencia a reunião: o coordenador da comissão ou o proprietário da organização. Cria, corrige e envia a ata; abre e encerra votações; edita reunião futura; anexa arquivos; gera código de presença e registra entrada/saída de participantes |
+| Participante da reunião | Convidado com entrada registrada (`meeting_attendance.entered_at`). Vota nas votações abertas e, se estava presente no envio da ata, aprova ou reprova a versão |
 | Convidado de reunião | Pessoa em meeting_invitations; acesso histórico pode permanecer após remoção da comissão |
 | Aprovador da ata | Pessoa com entrada até submissão, fixada em required_approver_ids; cargo não substitui presença/decisão |
 | Google, SMTP e serviço biométrico do SO | Sistemas externos que apoiam autenticação/envio/confirmação local |
@@ -62,15 +64,19 @@ API pública: /health e rotas de login/cadastro/Google/recuperação/ativação/
 
 Os atores ficam fora da fronteira Synple. Linhas representam associações; triângulo vazio indica especialização contextual. Não foram usadas setas de fluxo de processo ou componentes técnicos como atores internos.
 
-![Contas e sessão](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/uc-autenticacao.svg?raw=true)
+![Contas e sessão](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/uc-autenticacao.svg?raw=true)
 
-![Organizações e comissões](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/uc-organizacoes.svg?raw=true)
+![Organizações e comissões](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/uc-organizacoes.svg?raw=true)
 
-![Reuniões e atas](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/uc-reunioes.svg?raw=true)
+![Reuniões e atas](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/uc-reunioes.svg?raw=true)
 
-![Consulta e operação](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/uc-operacao.svg?raw=true)
+![Consulta e operação](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/uc-operacao.svg?raw=true)
 
-Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/Diagramas_Casos_de_Uso.md). Referência normativa: [UML 2.5.1 — OMG](https://www.omg.org/spec/UML/2.5.1/About-UML).
+![Incremento 3 — ata, votação, relatório e manual](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/uc-incremento-3.svg?raw=true)
+
+![Incremento 3 — ajustes pedidos nas avaliações](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/uc-incremento-3-ajustes.svg?raw=true)
+
+Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/Diagramas_Casos_de_Uso.md). Referência normativa: [UML 2.5.1 — OMG](https://www.omg.org/spec/UML/2.5.1/About-UML).
 
 ## 5. Requisitos funcionais e fichas de casos de uso
 
@@ -164,21 +170,21 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | RF02.04 | O sistema deve oferecer a função registrar entrada ao ator convidado com convite aceito, respeitando as condições e resultados da ficha correspondente. |
 | RF02.05 | O sistema deve oferecer a função registrar saída ao ator participante com entrada registrada, respeitando as condições e resultados da ficha correspondente. |
 | RF02.06 | O sistema deve oferecer a função consultar e compartilhar lista de presença ao ator gestor atual ou convidado histórico, respeitando as condições e resultados da ficha correspondente. |
-| RF02.07 | O sistema deve oferecer a função criar ou corrigir ata ao ator gestor atual, respeitando as condições e resultados da ficha correspondente. |
-| RF02.08 | O sistema deve oferecer a função submeter ata para aprovação ao ator gestor atual, respeitando as condições e resultados da ficha correspondente. |
-| RF02.09 | O sistema deve oferecer a função aprovar ou solicitar correção da versão da ata ao ator aprovador fixado na submissão, respeitando as condições e resultados da ficha correspondente. |
-| RF02.10 | O sistema deve oferecer a função gerar pdf da ata salva ao ator gestor atual ou convidado histórico, respeitando as condições e resultados da ficha correspondente. |
-| RF03.01 | O sistema deve oferecer a função abrir votação independente da ata ao ator coordenador ou proprietário, respeitando as condições e resultados da ficha correspondente. |
-| RF03.02 | O sistema deve oferecer a função votar ou alterar a opção ao ator participante com entrada registrada, respeitando as condições e resultados da ficha correspondente. |
-| RF03.03 | O sistema deve oferecer a função encerrar votação ao ator coordenador ou proprietário, respeitando as condições e resultados da ficha correspondente. |
-| RF03.04 | O sistema deve oferecer a função consultar relatório individual ao ator usuário autenticado, respeitando as condições e resultados da ficha correspondente. |
-| RF03.05 | O sistema deve oferecer a função consultar manual digital ao ator usuário autenticado, respeitando as condições e resultados da ficha correspondente. |
-| RF03.06 | O sistema deve oferecer a função editar reunião futura ao ator coordenador ou proprietário, respeitando as condições e resultados da ficha correspondente. |
-| RF03.07 | O sistema deve oferecer a função agendar por dias de calendário e informar local/detalhes ao ator coordenador ou proprietário, respeitando as condições e resultados da ficha correspondente. |
-| RF03.08 | O sistema deve oferecer a função compartilhar anexos com convidados ao ator gestor envia; convidados e gestor consultam, respeitando as condições e resultados da ficha correspondente. |
-| RF03.09 | O sistema deve oferecer a função registrar presença por código temporário ao ator gestor emite; convidado aceito utiliza, respeitando as condições e resultados da ficha correspondente. |
-| RF03.10 | O sistema deve oferecer a função registrar entrada/saída de convidado pelo presidente ao ator coordenador ou proprietário, respeitando as condições e resultados da ficha correspondente. |
-| RF03.11 | O sistema deve oferecer a função exportar lista de presença em pdf ao ator convidado histórico ou gestor, respeitando as condições e resultados da ficha correspondente. |
+| RF02.07 | O sistema deve permitir que o presidente da comissão (coordenador ou proprietário) escreva e salve o texto da ata da reunião, com 1 a 50.000 caracteres, na situação Rascunho. Ao salvar uma correção de ata em aprovação ou reprovada, o sistema deve criar uma nova versão, descartar as decisões da versão anterior e voltar a situação para Rascunho. Uma ata aprovada não pode ser alterada. |
+| RF02.08 | O sistema deve permitir que o presidente envie o rascunho da ata para aprovação somente quando houver pelo menos um participante com entrada registrada. No envio, o sistema deve fixar como aprovadores todas as pessoas com entrada registrada naquele instante, mudar a situação para Em aprovação e bloquear novas entradas na reunião enquanto a ata estiver em aprovação ou aprovada. |
+| RF02.09 | O sistema deve permitir que cada aprovador fixado no envio aprove ou reprove a versão atual da ata, com comentário opcional de até 2.000 caracteres. Uma reprovação deve mudar a situação para Reprovada; a aprovação de todos os aprovadores deve mudar a situação para Aprovada e registrar a data. Decisões sobre uma versão desatualizada ou de quem não é aprovador devem ser recusadas. |
+| RF02.10 | O sistema deve gerar o PDF da versão salva da ata, com reunião, comissão, organização, versão, situação, presentes e decisões no fuso horário do aparelho, para convidados e gestores da reunião, por meio de link de download vinculado à sessão e válido por 60 segundos. |
+| RF03.01 | O sistema deve permitir que o presidente da comissão abra uma votação na reunião, informando uma pergunta de até 500 caracteres e de 2 a 8 opções diferentes de até 160 caracteres cada, somente depois que houver pelo menos uma entrada registrada. A votação deve ser independente da aprovação da ata. |
+| RF03.02 | O sistema deve permitir que o participante com entrada registrada escolha uma única opção em uma votação aberta e altere sua escolha enquanto a votação estiver aberta, mantendo um voto por pessoa. O participante deve ver a contagem de cada opção e somente o próprio voto. |
+| RF03.03 | O sistema deve permitir que o presidente da comissão encerre uma votação aberta, após confirmação, registrando a data de encerramento. Depois de encerrada, nenhum voto pode ser registrado ou alterado e o resultado permanece disponível para consulta. |
+| RF03.04 | O sistema deve exibir ao usuário autenticado a lista das reuniões em que ele teve entrada registrada, com título, organização, comissão, início e término previstos, horário de entrada, horário de saída e situação da ata, da mais recente para a mais antiga, usando somente a identidade da sessão. |
+| RF03.05 | O sistema deve disponibilizar, na aba Manual do aplicativo, um manual de utilização com instruções sobre acesso e perfil, organizações, comissões, reuniões e presença, arquivos, votações, atas, relatório de participação e ajuda, consultável sem conexão com a API. |
+| RF03.06 | O sistema deve permitir que o presidente da comissão edite título, pauta, horários, opção de dia todo, local e detalhes de uma reunião que ainda não começou e não tem presença registrada, solicitando nova confirmação aos convidados. |
+| RF03.07 | O sistema deve permitir agendar reunião de dia todo, abrangendo pelo menos um dia de calendário, e informar local (até 300 caracteres) e detalhes (até 4.000 caracteres) opcionais, recusando início no passado e término anterior ao início, com a mensagem de erro exibida junto ao campo. |
+| RF03.08 | O sistema deve permitir que o presidente da comissão anexe à reunião até 10 arquivos PDF, PNG, JPEG ou TXT de até 5 MB cada, conferindo o tipo pelo conteúdo do arquivo, e que convidados e gestores da reunião baixem esses arquivos. |
+| RF03.09 | O sistema deve permitir que o presidente da comissão gere, durante a reunião, um código de presença de 6 dígitos válido por até 10 minutos ou até o término da reunião, e que o convidado com convite aceito registre sua entrada informando esse código. |
+| RF03.10 | O sistema deve permitir que o presidente da comissão registre a entrada e a saída de convidados que aceitaram o convite, somente durante o horário da reunião, gravando quem fez o registro e o método utilizado. |
+| RF03.11 | O sistema deve gerar a lista de presença da reunião em PDF, com cada convidado, a situação do convite e os horários de entrada e saída, para convidados e gestores da reunião. |
 
 <a id="rf01"></a>
 
@@ -191,7 +197,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | Sessão válida. |
 | Entradas e contrato | POST /organizations; prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | organizations: name, document, owner_id, status=PENDING. Índices normalizados protegem concorrência. |
-| Sequência UML | [seq-comando](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-comando.svg) |
+| Sequência UML | [seq-comando](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-comando.svg) |
 
 **Fluxo principal**
 
@@ -215,7 +221,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | Sessão SYSTEM_ADMIN e organização existente. |
 | Entradas e contrato | PATCH /organizations/:id/status; prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | organizations.status e updated_at. |
-| Sequência UML | [seq-comando](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-comando.svg) |
+| Sequência UML | [seq-comando](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-comando.svg) |
 
 **Fluxo principal**
 
@@ -239,7 +245,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | Sessão administrativa; organização existente. |
 | Entradas e contrato | GET /organizations; DELETE /organizations/:id; prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | DELETE organizations; efeitos das FKs listados no dicionário físico. |
-| Sequência UML | [seq-comando](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-comando.svg) |
+| Sequência UML | [seq-comando](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-comando.svg) |
 
 **Fluxo principal**
 
@@ -263,7 +269,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | Organização aprovada; proprietário autenticado. |
 | Entradas e contrato | POST /commissions; prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | commissions e commission_members na mesma transação. |
-| Sequência UML | [seq-comando](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-comando.svg) |
+| Sequência UML | [seq-comando](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-comando.svg) |
 
 **Fluxo principal**
 
@@ -288,7 +294,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | Sessão do proprietário; comissão existente. |
 | Entradas e contrato | PATCH /commissions/:commissionId; DELETE /commissions/:commissionId; prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | commissions; exclusão remove vínculos por FK, mas a rota bloqueia comissão com reunião. |
-| Sequência UML | [seq-comando](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-comando.svg) |
+| Sequência UML | [seq-comando](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-comando.svg) |
 
 **Fluxo principal**
 
@@ -312,7 +318,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | Integrante elegível: proprietário ou membro APPROVED da organização. |
 | Entradas e contrato | POST /commissions/:commissionId/members; PATCH/DELETE /commissions/:commissionId/members/:userId; prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | commission_members; PK (commission_id,user_id) e índice parcial único de COORDINATOR. |
-| Sequência UML | [seq-comando](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-comando.svg) |
+| Sequência UML | [seq-comando](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-comando.svg) |
 
 **Fluxo principal**
 
@@ -336,7 +342,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | API e SMTP configurados; e-mail ainda não cadastrado. |
 | Entradas e contrato | POST /auth/register; prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | users: email_verified=FALSE, activation_hash=SHA-256(código), activation_expires; password_hash=bcrypt fator 10. |
-| Sequência UML | [seq-cadastro](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-cadastro.svg) |
+| Sequência UML | [seq-cadastro](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-cadastro.svg) |
 
 **Fluxo principal**
 
@@ -362,7 +368,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | Na interface, organização APPROVED e usuário sem vínculo PENDING/APPROVED. |
 | Entradas e contrato | POST /organizations/:id/access-requests; PATCH /organizations/access-requests/:requestId; prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | access_requests, UNIQUE(organization_id,user_id). |
-| Sequência UML | [seq-comando](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-comando.svg) |
+| Sequência UML | [seq-comando](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-comando.svg) |
 
 **Fluxo principal**
 
@@ -386,7 +392,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | Membro e organização selecionados; interface exige proprietário e organização aprovada. |
 | Entradas e contrato | PATCH /organizations/access-requests/:requestId; prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | access_requests.organization_role/status/updated_at. |
-| Sequência UML | [seq-comando](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-comando.svg) |
+| Sequência UML | [seq-comando](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-comando.svg) |
 
 **Fluxo principal**
 
@@ -410,7 +416,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | Sessão válida; senha atual conhecida. |
 | Entradas e contrato | POST /auth/change-password; prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | users.password_hash/updated_at; DELETE auth_sessions por user_id. |
-| Sequência UML | [seq-comando](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-comando.svg) |
+| Sequência UML | [seq-comando](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-comando.svg) |
 
 **Fluxo principal**
 
@@ -434,7 +440,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | SMTP e API disponíveis; não exige sessão. |
 | Entradas e contrato | POST /auth/forgot-password; POST /auth/reset-password; prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | users.reset_token=SHA-256(código), reset_token_expires; novo password_hash; remoção de auth_sessions. O vínculo google_id permanece. |
-| Sequência UML | [seq-recuperacao](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-recuperacao.svg) |
+| Sequência UML | [seq-recuperacao](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-recuperacao.svg) |
 
 **Fluxo principal**
 
@@ -460,7 +466,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | Celular com biometria forte disponível e cadastrada; sessão válida. |
 | Entradas e contrato | PUT /users/:id; prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | users.name/phone/updated_at; não altera email, system_role ou password_hash. |
-| Sequência UML | [seq-biometria](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-biometria.svg) |
+| Sequência UML | [seq-biometria](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-biometria.svg) |
 
 **Fluxo principal**
 
@@ -485,7 +491,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | Sessão válida. |
 | Entradas e contrato | PUT /users/:id com {theme}; GET /sync; prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | users.theme; cache JSON na chave @synple:incremento-1, coleção users, atributo theme. Token não fica nesse JSON. |
-| Sequência UML | [seq-comando](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-comando.svg) |
+| Sequência UML | [seq-comando](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-comando.svg) |
 
 **Fluxo principal**
 
@@ -510,7 +516,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | Sessão SYSTEM_ADMIN; API alcançável. |
 | Entradas e contrato | GET /system; GET /health público; prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | Consulta system_metadata e funções SQL; uptime não é persistido. system_subsystems é tabela legada, não monitor real. |
-| Sequência UML | [seq-sistema](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-sistema.svg) |
+| Sequência UML | [seq-sistema](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-sistema.svg) |
 
 **Fluxo principal**
 
@@ -534,7 +540,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | Snapshot autorizado já carregado. |
 | Entradas e contrato | GET /sync; prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | Sem tabela própria de relatório; coleções de GET /sync. |
-| Sequência UML | [seq-sincronizacao](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-sincronizacao.svg) |
+| Sequência UML | [seq-sincronizacao](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-sincronizacao.svg) |
 
 **Fluxo principal**
 
@@ -557,7 +563,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | Sessão administrativa. |
 | Entradas e contrato | GET /system; GET /sync; prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | Nenhuma mudança de estado de serviço; consultas. |
-| Sequência UML | [seq-sistema](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-sistema.svg) |
+| Sequência UML | [seq-sistema](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-sistema.svg) |
 
 **Fluxo principal**
 
@@ -580,7 +586,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | Instalação migrada. |
 | Entradas e contrato | GET /sync; GET /system; prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | system_metadata.initialized_at; startedAt derivado de process.uptime(). |
-| Sequência UML | [seq-sistema](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-sistema.svg) |
+| Sequência UML | [seq-sistema](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-sistema.svg) |
 
 **Fluxo principal**
 
@@ -603,7 +609,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | Sessão local aberta; serviço remoto pode estar indisponível. |
 | Entradas e contrato | POST /auth/logout; prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | DELETE auth_sessions quando alcançável; remoção de synple.session.v1 do SecureStore; JSON local vazio. |
-| Sequência UML | [seq-sistema](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-sistema.svg) |
+| Sequência UML | [seq-sistema](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-sistema.svg) |
 
 **Fluxo principal**
 
@@ -627,7 +633,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | Conta existente, ativa e API disponível. |
 | Entradas e contrato | POST /auth/login; GET /sync; prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | auth_sessions.token_hash/user_id/expires_at. Token bruto não é guardado no banco ou AsyncStorage. |
-| Sequência UML | [seq-login](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-login.svg) |
+| Sequência UML | [seq-login](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-login.svg) |
 
 **Fluxo principal**
 
@@ -652,7 +658,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | Client IDs Web/plataforma e backend configurados; development build compatível no celular. |
 | Entradas e contrato | POST /auth/google; prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | users.google_id/email_verified; senha aleatória com hash para nova conta Google; auth_sessions. |
-| Sequência UML | [seq-login](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-login.svg) |
+| Sequência UML | [seq-login](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-login.svg) |
 
 **Fluxo principal**
 
@@ -677,7 +683,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | Cadastro local pendente; e-mail de ativação emitido. |
 | Entradas e contrato | POST /auth/verify-email; POST /auth/resend-activation; prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | users.email_verified/activation_hash/activation_expires. |
-| Sequência UML | [seq-cadastro](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-cadastro.svg) |
+| Sequência UML | [seq-cadastro](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-cadastro.svg) |
 
 **Fluxo principal**
 
@@ -701,7 +707,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | Novo proprietário distinto do atual e com acesso APPROVED. |
 | Entradas e contrato | PATCH /organizations/:id/owner; prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | organizations.owner_id e access_requests do antigo dono. |
-| Sequência UML | [seq-transferencia](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-transferencia.svg) |
+| Sequência UML | [seq-transferencia](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-transferencia.svg) |
 
 **Fluxo principal**
 
@@ -726,7 +732,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | Destinatário existente, verificado e diferente do proprietário. |
 | Entradas e contrato | POST /organizations/:id/invitations; prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | access_requests; uma linha por organização/pessoa. |
-| Sequência UML | [seq-convite-org](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-convite-org.svg) |
+| Sequência UML | [seq-convite-org](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-convite-org.svg) |
 
 **Fluxo principal**
 
@@ -750,7 +756,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | Convite PENDING recebido pela própria conta. |
 | Entradas e contrato | PATCH /organizations/:id/invitations/:requestId; prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | access_requests.status/invitation_accepted/updated_at. |
-| Sequência UML | [seq-convite-org](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-convite-org.svg) |
+| Sequência UML | [seq-convite-org](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-convite-org.svg) |
 
 **Fluxo principal**
 
@@ -774,7 +780,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | Sessão válida. |
 | Entradas e contrato | GET /sync; prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | AsyncStorage @synple:incremento-1; não armazena senha/token. Sem fila automática de cadastros offline. |
-| Sequência UML | [seq-sincronizacao](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-sincronizacao.svg) |
+| Sequência UML | [seq-sincronizacao](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-sincronizacao.svg) |
 
 **Fluxo principal**
 
@@ -798,7 +804,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | Celular com SecureStore/biometria disponíveis e token salvo. |
 | Entradas e contrato | GET /auth/me; prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | SecureStore synple.session.v1 protegido; memória do app; auth_sessions no servidor. |
-| Sequência UML | [seq-biometria](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-biometria.svg) |
+| Sequência UML | [seq-biometria](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-biometria.svg) |
 
 **Fluxo principal**
 
@@ -822,7 +828,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | Conta alvo existente e diferente do administrador ativo; interface também restringe remoção de outro administrador. |
 | Entradas e contrato | DELETE /users/:id; prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | users e cascatas/restrições reais das FKs; sessões são removidas por cascata. |
-| Sequência UML | [seq-comando](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-comando.svg) |
+| Sequência UML | [seq-comando](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-comando.svg) |
 
 **Fluxo principal**
 
@@ -846,7 +852,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | Organização selecionada; sessão do proprietário. |
 | Entradas e contrato | PATCH /organizations/:id; prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | organizations.name/document/updated_at; owner_id não muda nessa operação. |
-| Sequência UML | [seq-comando](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-comando.svg) |
+| Sequência UML | [seq-comando](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-comando.svg) |
 
 **Fluxo principal**
 
@@ -870,7 +876,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | Comissão existente; gestor com sessão válida. |
 | Entradas e contrato | POST /meetings; prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | meetings e meeting_invitations na mesma transação. |
-| Sequência UML | [seq-agendamento](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-agendamento.svg) |
+| Sequência UML | [seq-agendamento](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-agendamento.svg) |
 
 **Fluxo principal**
 
@@ -895,7 +901,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | Mesmo contexto de RF02.01; integrantes pertencentes à comissão. |
 | Entradas e contrato | POST /meetings, campo inviteeIds; prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | meeting_invitations, UNIQUE(meeting_id,user_id). |
-| Sequência UML | [seq-agendamento](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-agendamento.svg) |
+| Sequência UML | [seq-agendamento](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-agendamento.svg) |
 
 **Fluxo principal**
 
@@ -918,7 +924,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | Convite da própria pessoa. |
 | Entradas e contrato | PATCH /meetings/:meetingId/invitation; prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | meeting_invitations.status/responded_at. |
-| Sequência UML | [seq-agendamento](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-agendamento.svg) |
+| Sequência UML | [seq-agendamento](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-agendamento.svg) |
 
 **Fluxo principal**
 
@@ -941,7 +947,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | Convite ACCEPTED e ausência de entrada anterior; ata ainda permite novas entradas. Reunião em andamento. |
 | Entradas e contrato | PATCH /meetings/:meetingId/attendance com action=ENTER; prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | meeting_attendance, UNIQUE(meeting_id,user_id). |
-| Sequência UML | [seq-presenca](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-presenca.svg) |
+| Sequência UML | [seq-presenca](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-presenca.svg) |
 
 **Fluxo principal**
 
@@ -964,7 +970,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | Entrada existente e saída ainda não registrada. Reunião em andamento. |
 | Entradas e contrato | PATCH /meetings/:meetingId/attendance com action=EXIT; prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | meeting_attendance.left_at. |
-| Sequência UML | [seq-presenca](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-presenca.svg) |
+| Sequência UML | [seq-presenca](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-presenca.svg) |
 
 **Fluxo principal**
 
@@ -987,7 +993,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | Acesso à reunião por gestão ou convite, inclusive histórico. |
 | Entradas e contrato | GET /meetings/:meetingId/attendance; prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | Leitura de meeting_invitations, meeting_attendance e users; sem nova tabela de relatório. |
-| Sequência UML | [seq-presenca](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-presenca.svg) |
+| Sequência UML | [seq-presenca](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-presenca.svg) |
 
 **Fluxo principal**
 
@@ -1011,7 +1017,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | Gestor autorizado; ata não aprovada. |
 | Entradas e contrato | POST /meetings/:meetingId/minutes; prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | meeting_minutes e remoção das decisões substituídas em meeting_minutes_approvals. |
-| Sequência UML | [seq-ata](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-ata.svg) |
+| Sequência UML | [seq-ata](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-ata.svg) |
 
 **Fluxo principal**
 
@@ -1035,7 +1041,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | Ata DRAFT salva e pelo menos uma pessoa com entrada registrada. |
 | Entradas e contrato | POST /meetings/:meetingId/minutes/submit; prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | meeting_minutes e conjunto UUID[]; sem tabela de snapshot completo de pessoas. |
-| Sequência UML | [seq-ata](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-ata.svg) |
+| Sequência UML | [seq-ata](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-ata.svg) |
 
 **Fluxo principal**
 
@@ -1059,7 +1065,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | Ata IN_REVIEW e ator incluído em required_approver_ids. |
 | Entradas e contrato | PATCH /meetings/:meetingId/minutes/approval; prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | meeting_minutes_approvals e meeting_minutes.status/approved_at. |
-| Sequência UML | [seq-ata](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-ata.svg) |
+| Sequência UML | [seq-ata](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-ata.svg) |
 
 **Fluxo principal**
 
@@ -1083,7 +1089,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | Ata salva; formulário sem alterações locais pendentes; versão atual. |
 | Entradas e contrato | HEAD/GET /meetings/:meetingId/minutes/pdf; POST /auth/download-ticket; prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | Leitura das tabelas de reunião/ata/presença/decisões; download_tickets para autorização temporária; PDF não é armazenado no banco. |
-| Sequência UML | [seq-pdf](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-pdf.svg) |
+| Sequência UML | [seq-pdf](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-pdf.svg) |
 
 **Fluxo principal**
 
@@ -1108,7 +1114,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | Sessão válida, gestão da reunião e ao menos uma entrada registrada. |
 | Entradas e contrato | POST /meetings/:meetingId/votes; prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | meeting_votes e meeting_vote_options; status OPEN. |
-| Sequência UML | [seq-votacoes](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-votacoes.svg) |
+| Sequência UML | [seq-votacoes](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-votacoes.svg) |
 
 **Fluxo principal**
 
@@ -1131,7 +1137,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | Votação OPEN e presença registrada. |
 | Entradas e contrato | POST /meetings/:meetingId/votes/:voteId/ballot; prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | meeting_vote_ballots; UNIQUE(vote_id,user_id). |
-| Sequência UML | [seq-votacoes](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-votacoes.svg) |
+| Sequência UML | [seq-votacoes](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-votacoes.svg) |
 
 **Fluxo principal**
 
@@ -1154,7 +1160,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | Gestor autenticado e votação aberta. |
 | Entradas e contrato | PATCH /meetings/:meetingId/votes/:voteId/close; prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | meeting_votes.status e closed_at; apuração fica imutável. |
-| Sequência UML | [seq-votacoes](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-votacoes.svg) |
+| Sequência UML | [seq-votacoes](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-votacoes.svg) |
 
 **Fluxo principal**
 
@@ -1176,7 +1182,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | Sessão válida. |
 | Entradas e contrato | GET /meetings/participation/report; prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | Consulta de meeting_attendance, meetings, commissions, organizations e meeting_minutes. |
-| Sequência UML | [seq-relatorio-participacao](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-relatorio-participacao.svg) |
+| Sequência UML | [seq-relatorio-participacao](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-relatorio-participacao.svg) |
 
 **Fluxo principal**
 
@@ -1199,7 +1205,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | Aplicativo aberto. |
 | Entradas e contrato | Sem endpoint; ManualScreen(); prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | Conteúdo empacotado em ManualScreen.js. |
-| Sequência UML | [seq-manual-consulta](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-manual-consulta.svg) |
+| Sequência UML | [seq-manual-consulta](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-manual-consulta.svg) |
 
 **Fluxo principal**
 
@@ -1221,7 +1227,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | Reunião ainda não iniciada e sem presença. |
 | Entradas e contrato | PATCH /meetings/:meetingId; prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | meetings atualizada; convites voltam a INVITED, mantendo organizador aceito. |
-| Sequência UML | [seq-editar-reuniao](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-editar-reuniao.svg) |
+| Sequência UML | [seq-editar-reuniao](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-editar-reuniao.svg) |
 
 **Fluxo principal**
 
@@ -1244,7 +1250,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | Mesmo acesso de agendamento. |
 | Entradas e contrato | POST /meetings ou PATCH /meetings/:meetingId; prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | meetings.all_day, location, details e timestamps ISO. |
-| Sequência UML | [seq-editar-reuniao](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-editar-reuniao.svg) |
+| Sequência UML | [seq-editar-reuniao](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-editar-reuniao.svg) |
 
 **Fluxo principal**
 
@@ -1267,7 +1273,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | Sessão válida e acesso à reunião. |
 | Entradas e contrato | GET/POST /meetings/:meetingId/attachments; GET /meetings/:meetingId/attachments/:attachmentId; prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | meeting_attachments com BYTEA; conteúdo não compõe /sync. |
-| Sequência UML | [seq-anexos](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-anexos.svg) |
+| Sequência UML | [seq-anexos](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-anexos.svg) |
 
 **Fluxo principal**
 
@@ -1290,7 +1296,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | Reunião em andamento; convite aceito; primeira entrada/saída. |
 | Entradas e contrato | POST /meetings/:meetingId/attendance-code; PATCH /meetings/:meetingId/attendance; prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | meeting_attendance_codes guarda SHA-256; meeting_attendance.method=CODE. |
-| Sequência UML | [seq-presenca](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-presenca.svg) |
+| Sequência UML | [seq-presenca](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-presenca.svg) |
 
 **Fluxo principal**
 
@@ -1313,7 +1319,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | Gestor autenticado, convidado aceito e reunião em andamento. |
 | Entradas e contrato | PATCH /meetings/:meetingId/attendance/:participantId; prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | meeting_attendance; recorded_by, method e horários do servidor. |
-| Sequência UML | [seq-presenca](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-presenca.svg) |
+| Sequência UML | [seq-presenca](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-presenca.svg) |
 
 **Fluxo principal**
 
@@ -1336,7 +1342,7 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 | Pré-condições | Sessão e acesso à reunião; não exige ata. |
 | Entradas e contrato | GET /meetings/:meetingId/attendance/pdf; POST /auth/download-ticket; prefixo /api em todas as rotas |
 | Dados/pós-condição de sucesso | Consulta sem persistir PDF; fontes Unicode incorporadas. |
-| Sequência UML | [seq-presenca-pdf](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-presenca-pdf.svg) |
+| Sequência UML | [seq-presenca-pdf](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-presenca-pdf.svg) |
 
 **Fluxo principal**
 
@@ -1352,11 +1358,13 @@ Fontes editáveis e todas as imagens: [catálogo dos diagramas](https://github.c
 
 Os classificadores de domínio representam responsabilidades/dados, não classes JavaScript inexistentes. Não foi atribuída a Usuario uma operação login que, no código, pertence ao módulo de API/rotas. Os módulos de projeto têm operações com parâmetros/retornos reais e dicionário próprio. Associação não implica exclusão em cascata; esta é especificada no modelo físico.
 
-![Classes de cadastro](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/classes-cadastro.svg?raw=true)
+![Classes de cadastro](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/classes-cadastro.svg?raw=true)
 
-![Classes de reuniões](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/classes-reunioes.svg?raw=true)
+![Classes de reuniões](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/classes-reunioes.svg?raw=true)
 
-![Módulos e operações](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/classes-servicos.svg?raw=true)
+![Módulos e operações](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/classes-servicos.svg?raw=true)
+
+![Classes de projeto do Incremento 3, feitas a partir do código](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/classes-incremento-3.svg?raw=true)
 
 [Dicionário de classes, atributos e métodos](Dicionario-de-Classes). Atributos técnicos e nomes SQL completos estão no dicionário físico; os recortes visuais não substituem esses inventários.
 
@@ -1364,13 +1372,13 @@ Os classificadores de domínio representam responsabilidades/dados, não classes
 
 O modelo relacional representa tabelas, PKs, FKs e cardinalidades de referência. Não é chamado de diagrama UML. As multiplicidades relacionais indicam capacidade SQL, não pressupõem que cada organização já possua comissões ou cada reunião já possua uma ata.
 
-![Cadastro relacional](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/relacional-cadastro.svg?raw=true)
+![Cadastro relacional](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/relacional-cadastro.svg?raw=true)
 
-![Reuniões relacionais](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/relacional-reunioes.svg?raw=true)
+![Reuniões relacionais](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/relacional-reunioes.svg?raw=true)
 
-![Segurança e operação relacionais](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/relacional-seguranca.svg?raw=true)
+![Segurança e operação relacionais](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/relacional-seguranca.svg?raw=true)
 
-[Dicionário físico completo](Dicionario-do-Banco): inventário de tabelas, colunas, restrições e índices extraído do DDL atual. Inclui tipos, nulabilidade, defaults, PK/FK/UNIQUE/CHECK, índices parciais/expressões e ações de exclusão. [Snapshot estruturado](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/modelo-fisico.snapshot.json) permite conferir o inventário.
+[Dicionário físico completo](Dicionario-do-Banco): inventário de tabelas, colunas, restrições e índices extraído do DDL atual. Inclui tipos, nulabilidade, defaults, PK/FK/UNIQUE/CHECK, índices parciais/expressões e ações de exclusão. [Snapshot estruturado](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/modelo-fisico.snapshot.json) permite conferir o inventário.
 
 **Distinção entre regra e garantia:** enums de tema/papel/situação em várias tabelas são validados por rotas, mas não têm CHECK SQL. Nome de comissão não tem UNIQUE SQL. E-mail tem unicidade textual, não índice de minúsculas. Ao contrário, nome/CNPJ de organização têm índices normalizados. Presença/voto/unanimidade e validade de credenciais exigem lógica de serviço e transações; não são garantidos apenas pela existência de uma tabela.
 
@@ -1425,7 +1433,7 @@ Cada RF está ligado a um contrato e a uma sequência no próprio formulário. P
 | mobile/test/cacheSafety.test.js | Remoção de credenciais aninhadas sem mutar objeto original | RF25 |
 | mobile/test/meetings.test.js e meetingMinutesPdf.test.js | Datas, lista, aprovadores, URL/HEAD/MIME/erros antes do navegador | RF02.01, RF02.06, RF02.09, RF02.10 |
 
-[Resultados registrados da revisão de código](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/VERIFICACAO_CORRECOES.md): 35 testes backend e 23 mobile aprovados, exportação de bundles e migração. Nesta revisão documental, extração de schema e renderização UML são validações de documentação; não são nova execução dos 58 testes ou dos APKs. [Registro desta revisão documental](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/VERIFICACAO_DOCUMENTACAO.md).
+[Resultados registrados da revisão de código](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/VERIFICACAO_CORRECOES.md): 35 testes backend e 23 mobile aprovados, exportação de bundles e migração. Nesta revisão documental, extração de schema e renderização UML são validações de documentação; não são nova execução dos 58 testes ou dos APKs. [Registro desta revisão documental](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/VERIFICACAO_DOCUMENTACAO.md).
 
 **Roteiro manual complementar:** executar RFs em Android e iOS, usando duas contas em dois aparelhos; testar offline, teclado/fonte/tema, OAuth, envio real de e-mail, biometria cancelada, mudança de propriedade, coordenação, aceite/recusa e PDF com ticket expirado. Registrar também limites conhecidos para não confundir resultado observado com comportamento desejado.
 
@@ -1448,4 +1456,4 @@ Cada RF está ligado a um contrato e a uma sequência no próprio formulário. P
 
 Antes de entregar: conferir padrão institucional fornecido pelo professor (o formulário original não está disponível neste checkout); manter esta especificação como referência principal, dicionários e fontes UML como anexos versionados; registrar commit/build/data da evidência; separar teste automatizado, renderização e teste físico; citar somente tecnologias instaladas; atualizar todas as fichas afetadas por mudança de contrato.
 
-Não há necessidade de anexar node_modules ou senhas para documentar. Dicionário físico e versões são regenerados com generate-data-dictionary.cjs; fontes UML com generate-uml.cjs; esta especificação com generate-main-spec.cjs. Qualquer regeneração exige revisão semântica dos textos manuais e conferência visual das imagens. [Índice geral do projeto](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Documentacao_do_ProjetoSynple.md).
+Não há necessidade de anexar node_modules ou senhas para documentar. Dicionário físico e versões são regenerados com generate-data-dictionary.cjs; fontes UML com generate-uml.cjs; esta especificação com generate-main-spec.cjs. Qualquer regeneração exige revisão semântica dos textos manuais e conferência visual das imagens. [Índice geral do projeto](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Documentacao_do_ProjetoSynple.md).

@@ -1,6 +1,6 @@
 # Synple — documentação do projeto
 
-Aplicativo de gestão de organizações, comissões e reuniões, com presença, atas, votações e relatório individual. Versão configurada do mobile: **2.0.0**. Revisão documental: **12/11/2026**.
+Aplicativo de gestão de organizações, comissões e reuniões, com presença, atas, votações e relatório individual. Versão configurada do mobile: **2.0.0**. Revisão documental: **13/11/2026**.
 
 O aplicativo utiliza uma API Node.js e PostgreSQL. Login, consultas e alterações precisam desses serviços em execução. A versão configurada não comprova que o APK instalado seja dessa versão.
 
@@ -28,4 +28,4 @@ O aplicativo utiliza uma API Node.js e PostgreSQL. Login, consultas e alteraçõ
 
 Os documentos técnicos ficam em `BRTPDS2/docs`; o código em `BRTPDS2/Synple`. A Wiki é uma publicação dessas fontes, com orientações operacionais e uma revisão do estado atual. Consulte o [mapa de pastas](Organizacao-do-Projeto).
 
-Referência do código revisado: [a1527826c1b660775a7a5ac7f142f0530f9e1221](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/). Resultados de verificações anteriores têm suas próprias datas e não substituem validação da versão instalada. A documentação não declara aceite institucional, testes físicos ou entrevistas ainda não registrados.
+Referência do código revisado: [cddee7c4e160a6d576e10dd8a6257fc6e9db9130](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/). Resultados de verificações anteriores têm suas próprias datas e não substituem validação da versão instalada. A documentação não declara aceite institucional, testes físicos ou entrevistas ainda não registrados.

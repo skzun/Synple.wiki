@@ -2,7 +2,7 @@
 
 Os seeds são opcionais, destinados a uma instalação de demonstração. Iniciar normalmente aplica migrações, sem recriar usuários nem redefinir suas senhas. Não executar seed para recuperar uma conta pessoal.
 
-Em uma instalação de demonstração nova, na raiz BRTPDS2, execute `docker compose exec backend npm run init-db` para preparar as contas. O script contém as credenciais fictícias utilizadas pela equipe; consulte o [seed de demonstração](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/Synple/backend/src/db/init-db.js). Esses dados não são credenciais de pessoas reais.
+Em uma instalação de demonstração nova, na raiz BRTPDS2, execute `docker compose exec backend npm run init-db` para preparar as contas. O script contém as credenciais fictícias utilizadas pela equipe; consulte o [seed de demonstração](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/Synple/backend/src/db/init-db.js). Esses dados não são credenciais de pessoas reais.
 
 | Conta fictícia | Papel |
 | --- | --- |

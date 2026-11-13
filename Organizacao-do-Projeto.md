@@ -1,4 +1,4 @@
-> Referência documental do código a152782, com erratas editoriais desta revisão. Para alterações recentes e limites de validação, consulte [Estado atual e pendências](Estado-atual-e-pendencias).
+> Referência documental do código cddee7c, com erratas editoriais desta revisão. Para alterações recentes e limites de validação, consulte [Estado atual e pendências](Estado-atual-e-pendencias).
 
 # Onde está cada coisa
 
@@ -74,7 +74,7 @@ BRTPDS2/
 | `Synple/scripts/organize-documentation.cjs` | Migração documental desta organização. Sem `--apply`, só apresenta o plano; não é comando de inicialização. |
 | `Synple/scripts/inventory-project.cjs` | Inventário por caminho/tamanho e duplicatas por hash, sem conteúdo de `.env`. |
 
-Execute `npm run dev:tunnel` dentro de **Synple**; execute `iniciar.ps1` dentro de **BRTPDS2**. O procedimento completo está no [guia atual](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/guias/COMO_RODAR_DOCKER.md). Use o Compose da raiz com o inicializador; a configuração dentro de Synple está preservada para revisão e tem diferenças, portanto não é uma cópia intercambiável.
+Execute `npm run dev:tunnel` dentro de **Synple**; execute `iniciar.ps1` dentro de **BRTPDS2**. O procedimento completo está no [guia atual](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/guias/COMO_RODAR_DOCKER.md). Use o Compose da raiz com o inicializador; a configuração dentro de Synple está preservada para revisão e tem diferenças, portanto não é uma cópia intercambiável.
 
 ## Configurações, gerados e dados
 
@@ -88,8 +88,8 @@ Execute `npm run dev:tunnel` dentro de **Synple**; execute `iniciar.ps1` dentro 
 - `.git`: histórico e metadados do repositório; não remover como limpeza de arquivos.
 - O banco em uso fica no volume Docker configurado, não na pasta `docs` nem no arquivo `.tar`. Não executar remoção de volumes para organizar o código.
 
-O [inventário](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/INVENTARIO_ARQUIVOS.md) lista os arquivos próprios um a um; o [JSON](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/INVENTARIO_ARQUIVOS.json) permite consultar os mesmos metadados por ferramentas. O índice Git ainda pode mostrar caminhos antigos até que as movimentações sejam adicionadas ao próximo commit.
+O [inventário](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/INVENTARIO_ARQUIVOS.md) lista os arquivos próprios um a um; o [JSON](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/INVENTARIO_ARQUIVOS.json) permite consultar os mesmos metadados por ferramentas. O índice Git ainda pode mostrar caminhos antigos até que as movimentações sejam adicionadas ao próximo commit.
 
 ## Pacote dos diagramas para entrega
 
-Use [ENTREGA_DEFINITIVA](Diagramas), com 33 fontes e 33 imagens. Os cinco modelos antigos estão em [VERSOES_ANTERIORES](https://github.com/skzun/BRTPDS2/blob/a1527826c1b660775a7a5ac7f142f0530f9e1221/docs/Diagramas/VERSOES_ANTERIORES/README.md). O comando `node Synple/scripts/index-diagrams.cjs` atualiza o índice e o manifesto depois da revisão dos modelos. As realocações estão registradas em `Synple/scripts/diagram-locations.json`.
+Use [ENTREGA_DEFINITIVA](Diagramas), com 33 fontes e 33 imagens. Os cinco modelos antigos estão em [VERSOES_ANTERIORES](https://github.com/skzun/BRTPDS2/blob/cddee7c4e160a6d576e10dd8a6257fc6e9db9130/docs/Diagramas/VERSOES_ANTERIORES/README.md). O comando `node Synple/scripts/index-diagrams.cjs` atualiza o índice e o manifesto depois da revisão dos modelos. As realocações estão registradas em `Synple/scripts/diagram-locations.json`.
