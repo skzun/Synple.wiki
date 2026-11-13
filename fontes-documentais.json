@@ -1,20 +1,20 @@
 {
-  "revision": "0404e4322e01ab320a4a1cfd3d40a6dbcabc7846",
+  "revision": "d3b9c319e107551534444f80d35011cae8f8b789",
   "pages": [
     {
-      "page": "Incremento-1",
+      "page": "Especificacao",
       "source": "docs/incremento-1-especificacao-completa.md",
-      "sha256": "057d3f20b70da0749ba90c6a7c08ab53f2ba5b675a42df919571a9a2bd2b73e8"
+      "sha256": "4d33df7ec5b1fdc6124e941ead1531810f4150cf5e19047e0df3df168181f8ef"
     },
     {
-      "page": "Incremento-2",
+      "page": "Reunioes-e-Atas",
       "source": "docs/INCREMENTO_2.md",
       "sha256": "1deef21d344fd0390caf06cbe4c5be5fa8ce2c89f1c8944fbd473d81142164b2"
     },
     {
-      "page": "Incremento-3",
+      "page": "Votacoes-Relatorio-e-Manual",
       "source": "docs/INCREMENTO_3.md",
-      "sha256": "5cdd34ca7cfb1d6743df91884474785a9cfbc790ded87edd6d6640579a57c412"
+      "sha256": "488a034b98ff987f81426dfdb9d723ce49895fe9111eb3cfa5fd564384c6437a"
     },
     {
       "page": "Interface-e-UX",
@@ -39,7 +39,7 @@
     {
       "page": "Diagramas",
       "source": "docs/Diagramas/ENTREGA_DEFINITIVA/README.md",
-      "sha256": "0cc4f4527e1544614df7901c85e2eaf962404d38be7f0489dfed248d2a05a1ba"
+      "sha256": "2924ffdb6099b181b7e66f99e0260d3f28a057bbd2bac5175b2c0c486c6ac2ef"
     },
     {
       "page": "Dicionario-de-Classes",
@@ -62,11 +62,6 @@
       "sha256": "871fb0cb073f0c9f36a1df332478bd468007aa2d049ed855dd8daf675dc90b73"
     },
     {
-      "page": "Verificacao-Incremento-3",
-      "source": "docs/VERIFICACAO_INCREMENTO_3.md",
-      "sha256": "1e5a74b359059bf7ac0f30042df97ee681d6c9ca517c4fa43a3aa645e3f0e589"
-    },
-    {
       "page": "Email-e-Recuperacao",
       "source": "docs/guias/EMAIL_RECOVERY_SETUP.md",
       "sha256": "065b0aadd5d6f91de4c10df9e7438cc08e0e5983bcbfa96c9ba0b8003d1caeb6"
@@ -84,7 +79,7 @@
     {
       "page": "Home",
       "source": "Synple/scripts/wiki-pages/Home.md",
-      "sha256": "c6cfee99edc5413c01b13c26ffcf28c8ba7a5b6adc78d4916de01d455efe7bbb"
+      "sha256": "52a5d67110a77308b09ef72b92831972090ce15c5ee2792bd3450cbd1f98c599"
     },
     {
       "page": "Login-com-Google",
@@ -102,11 +97,6 @@
       "sha256": "69fb7c1e4e7552b81e88473bffb0c4f715e64463ce598a1f18de6feb84f95dad"
     },
     {
-      "page": "Solicitacoes-do-professor",
-      "source": "Synple/scripts/wiki-pages/Solicitacoes-do-professor.md",
-      "sha256": "e952762bfd1d91c11b8b281476ef3b90d229ff0a05451171da2a8d2c86fb4c77"
-    },
-    {
       "page": "Testes",
       "source": "Synple/scripts/wiki-pages/Testes.md",
       "sha256": "2320408f5157245b6fb184ae74028318c8a1a3d7ff1791226c79740d52d1877f"
@@ -119,12 +109,12 @@
     {
       "page": "_Footer",
       "source": "Synple/scripts/wiki-pages/_Footer.md",
-      "sha256": "99593fc94f3bd250e2d854e64a46c9d690e7e18b85b574617d1900cf1bba13fa"
+      "sha256": "cd38aac000a3add5938849ac074af48912fb7c4e366db11231ec7dec2fff6813"
     },
     {
       "page": "_Sidebar",
       "source": "Synple/scripts/wiki-pages/_Sidebar.md",
-      "sha256": "5cf01b225a5cce0e72fa4e73191da31a7548997af76cc3bab82f2b23c1d65953"
+      "sha256": "b9edd85aaa85534a3021abb001d2f5d2bcf74f19a9902085273953c7efdd6f73"
     }
   ]
 }

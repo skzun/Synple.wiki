@@ -1,8 +1,8 @@
-> Referência documental do código 0404e43, com erratas editoriais desta revisão. Para alterações recentes e limites de validação, consulte [Estado atual e pendências](Estado-atual-e-pendencias).
+> Referência documental do código d3b9c31, com erratas editoriais desta revisão. Para alterações recentes e limites de validação, consulte [Estado atual e pendências](Estado-atual-e-pendencias).
 
 # Documentação técnica — Synple
 
-Revisão consolidada: 06/11/2026. A referência técnica é a [especificação principal](Incremento-1), complementada pelo [Incremento 3](Incremento-3). Esta página funciona como índice operacional.
+Revisão consolidada: 06/11/2026. A referência técnica é a [especificação principal](Especificacao), complementada pelo [Módulo 3](Votacoes-Relatorio-e-Manual). Esta página funciona como índice operacional.
 
 ## Estrutura implementada
 
@@ -11,7 +11,7 @@ Revisão consolidada: 06/11/2026. A referência técnica é a [especificação p
 - PostgreSQL16: esquema/migrações idempotentes e volume Docker persistente.
 - scripts: detecção de IP, inicialização e dois túneis de desenvolvimento.
 
-Android7/API24+ e iOS16.4+. [Todas as versões declaradas/resolvidas](https://github.com/skzun/BRTPDS2/blob/0404e4322e01ab320a4a1cfd3d40a6dbcabc7846/docs/tecnologias-versoes.md). Não há Sequelize, JWT de sessão ou autenticação por senha no AsyncStorage.
+Android7/API24+ e iOS16.4+. [Todas as versões declaradas/resolvidas](https://github.com/skzun/BRTPDS2/blob/d3b9c319e107551534444f80d35011cae8f8b789/docs/tecnologias-versoes.md). Não há Sequelize, JWT de sessão ou autenticação por senha no AsyncStorage.
 
 ## Contratos atuais
 
@@ -23,15 +23,15 @@ Biometria confirma a liberação local da sessão e o formulário de perfil; nã
 
 Sistema mostra marco persistido da instalação, início do processo, uptime e consulta real ao banco. Não reinicia processos nem restaura backup. Limpar cache e sair preserva o PostgreSQL. A tabela system_subsystems é legado, não monitor de disponibilidade.
 
-Reuniões/atas usam transações, presença do servidor, conjunto fixado de aprovadores e voto por versão. PDF usa HEAD autenticado e ticket curto ligado à sessão/rota; não tem assinatura digital nem altera a ata. [Incremento2](Incremento-2).
+Reuniões/atas usam transações, presença do servidor, conjunto fixado de aprovadores e voto por versão. PDF usa HEAD autenticado e ticket curto ligado à sessão/rota; não tem assinatura digital nem altera a ata. [Incremento2](Reunioes-e-Atas).
 
 Votações independentes da ata permitem ao coordenador/proprietário abrir e encerrar perguntas de escolha única; participantes com entrada registrada podem votar enquanto a votação estiver aberta. O relatório individual consulta apenas presenças da sessão autenticada. O manual de utilização também está disponível no aplicativo.
 
 ## Guias e evidências
 
-- [Como iniciar e preparar outro computador](https://github.com/skzun/BRTPDS2/blob/0404e4322e01ab320a4a1cfd3d40a6dbcabc7846/README.md), [Docker](https://github.com/skzun/BRTPDS2/blob/0404e4322e01ab320a4a1cfd3d40a6dbcabc7846/docs/guias/COMO_RODAR_DOCKER.md), [tutorial do app](https://github.com/skzun/BRTPDS2/blob/0404e4322e01ab320a4a1cfd3d40a6dbcabc7846/docs/guias/GUIA_USO_E_INICIALIZACAO.md).
-- [Google](https://github.com/skzun/BRTPDS2/blob/0404e4322e01ab320a4a1cfd3d40a6dbcabc7846/docs/guias/LOGIN_COM_GOOGLE.md), [SMTP/recuperação](Email-e-Recuperacao).
-- [Dicionário físico completo](Dicionario-do-Banco), [classes/operações](Dicionario-de-Classes), [diagramas](https://github.com/skzun/BRTPDS2/blob/0404e4322e01ab320a4a1cfd3d40a6dbcabc7846/docs/Diagramas/Diagramas_Casos_de_Uso.md).
-- [Resultados da revisão de código](https://github.com/skzun/BRTPDS2/blob/0404e4322e01ab320a4a1cfd3d40a6dbcabc7846/docs/VERIFICACAO_CORRECOES.md), [verificação documental](https://github.com/skzun/BRTPDS2/blob/0404e4322e01ab320a4a1cfd3d40a6dbcabc7846/docs/VERIFICACAO_DOCUMENTACAO.md).
+- [Como iniciar e preparar outro computador](https://github.com/skzun/BRTPDS2/blob/d3b9c319e107551534444f80d35011cae8f8b789/README.md), [Docker](https://github.com/skzun/BRTPDS2/blob/d3b9c319e107551534444f80d35011cae8f8b789/docs/guias/COMO_RODAR_DOCKER.md), [tutorial do app](https://github.com/skzun/BRTPDS2/blob/d3b9c319e107551534444f80d35011cae8f8b789/docs/guias/GUIA_USO_E_INICIALIZACAO.md).
+- [Google](https://github.com/skzun/BRTPDS2/blob/d3b9c319e107551534444f80d35011cae8f8b789/docs/guias/LOGIN_COM_GOOGLE.md), [SMTP/recuperação](Email-e-Recuperacao).
+- [Dicionário físico completo](Dicionario-do-Banco), [classes/operações](Dicionario-de-Classes), [diagramas](https://github.com/skzun/BRTPDS2/blob/d3b9c319e107551534444f80d35011cae8f8b789/docs/Diagramas/Diagramas_Casos_de_Uso.md).
+- [Resultados da revisão de código](https://github.com/skzun/BRTPDS2/blob/d3b9c319e107551534444f80d35011cae8f8b789/docs/VERIFICACAO_CORRECOES.md), [verificação documental](https://github.com/skzun/BRTPDS2/blob/d3b9c319e107551534444f80d35011cae8f8b789/docs/VERIFICACAO_DOCUMENTACAO.md).
 
 O boot normal aplica migrações e preserva senhas, sem seed automático. Novos módulos de biometria/SecureStore exigem novo development build; alterações só de PDF não devem ser confundidas com essa atualização. Túnel temporário não é hospedagem estável. Os limites de autorização, validação, cascatas e retenção estão na seção11 da especificação, sem prometer proteções não implementadas.

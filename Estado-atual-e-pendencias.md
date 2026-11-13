@@ -1,6 +1,6 @@
 # Estado atual e pendências
 
-Revisão do código `0404e4322e01ab320a4a1cfd3d40a6dbcabc7846`, em 13/11/2026. Esta página prevalece sobre descrições anteriores das áreas alteradas recentemente. As pendências abaixo foram identificadas por leitura do código; não foram corrigidas nesta atualização documental.
+Revisão do código `d3b9c319e107551534444f80d35011cae8f8b789`, em 13/11/2026. Esta página prevalece sobre descrições anteriores das áreas alteradas recentemente. As pendências abaixo foram identificadas por leitura do código; não foram corrigidas nesta atualização documental.
 
 ## Conferência de 13/11/2026
 
@@ -30,4 +30,3 @@ Aprovadas mostram somente Remover porque Revogar foi retirado a pedido do usuár
 
 Os 79 testes atuais passaram, mas não cobrem todos os problemas acima. A verificação documental confirma links/modelos/colunas, não a semântica de todas as permissões. Google, recebimento real de e-mails, biometria, ícone, teclado, layout, Android/iOS físicos, desempenho e acessibilidade exigem evidências próprias. O roteiro está em [Validação em aparelhos](Validacao-em-Aparelhos).
 
-Ainda faltam a distribuição nominal de requisitos entre integrantes, registros de testes manuais de concorrentes/entrevistas e equivalência com o formulário institucional. A validação pelo professor não foi presumida.

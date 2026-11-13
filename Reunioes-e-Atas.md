@@ -1,12 +1,10 @@
-> Referência documental do código 0404e43, com erratas editoriais desta revisão. Para alterações recentes e limites de validação, consulte [Estado atual e pendências](Estado-atual-e-pendencias).
+> Referência documental do código d3b9c31, com erratas editoriais desta revisão. Para alterações recentes e limites de validação, consulte [Estado atual e pendências](Estado-atual-e-pendencias).
 
-# Synple — Incremento 2: reuniões das comissões
+# Synple — Módulo 2: reuniões das comissões
 
-Revisão: 30/10/2026. Este documento é o índice de módulo e roteiro de aceite. Os contratos completos são mantidos na [especificação principal](Incremento-1), para não repetir versões divergentes.
+Revisão: 30/10/2026. Este documento é o índice de módulo e roteiro de aceite. Os contratos completos são mantidos na [especificação principal](Especificacao), para não repetir versões divergentes.
 
 ## 1. Fontes, escopo e decisões
-
-A documentação anterior identifica como fonte os slides4–10 de f2b56f41bcb6-5d9f38abce32442c931a4ff49a379768.pptx: agendamento, convites, entrada/saída, presença e ata. O arquivo original não está sendo declarado como revalidado nesta revisão. A exigência de aprovar por todos com entrada registrada e a exportação PDF foram registradas na revisão de22/10/2026. Levantamento adicional com a comunidade permanece pendente, sem entrevistas inventadas.
 
 Não há edição/cancelamento de agendamento, reentrada múltipla, anexos, chat ou prazo de votação implementados. O período agendado é informativo; instantes de entrada/saída vêm do servidor. Conteúdos/votos antigos substituídos não têm histórico completo.
 
@@ -16,7 +14,7 @@ Coordenador atual da comissão ou proprietário da organização gere reunião/a
 
 ## 3. Diagrama de casos de uso
 
-![Casos de uso](https://github.com/skzun/BRTPDS2/blob/0404e4322e01ab320a4a1cfd3d40a6dbcabc7846/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/uc-reunioes.svg?raw=true)
+![Casos de uso](https://github.com/skzun/BRTPDS2/blob/d3b9c319e107551534444f80d35011cae8f8b789/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/uc-reunioes.svg?raw=true)
 
 ## 4. Requisitos funcionais no formulário de caso de uso
 
@@ -24,16 +22,16 @@ Cada ficha tem campos/ações de interface, pré-condições, entradas, fluxo, e
 
 | ID | Nome | Contrato |
 | --- | --- | --- |
-| [RF02.01](Incremento-1#rf0201) | Agendar reunião da comissão | POST /meetings |
-| [RF02.02](Incremento-1#rf0202) | Selecionar e convidar integrantes no agendamento | POST /meetings, campo inviteeIds |
-| [RF02.03](Incremento-1#rf0203) | Responder convite de reunião | PATCH /meetings/:meetingId/invitation |
-| [RF02.04](Incremento-1#rf0204) | Registrar entrada | PATCH /meetings/:meetingId/attendance com action=ENTER |
-| [RF02.05](Incremento-1#rf0205) | Registrar saída | PATCH /meetings/:meetingId/attendance com action=EXIT |
-| [RF02.06](Incremento-1#rf0206) | Consultar e compartilhar lista de presença | GET /meetings/:meetingId/attendance |
-| [RF02.07](Incremento-1#rf0207) | Criar ou corrigir ata | POST /meetings/:meetingId/minutes |
-| [RF02.08](Incremento-1#rf0208) | Submeter ata para aprovação | POST /meetings/:meetingId/minutes/submit |
-| [RF02.09](Incremento-1#rf0209) | Aprovar ou solicitar correção da versão da ata | PATCH /meetings/:meetingId/minutes/approval |
-| [RF02.10](Incremento-1#rf0210) | Gerar PDF da ata salva | HEAD/GET /meetings/:meetingId/minutes/pdf; POST /auth/download-ticket |
+| [RF02.01](Especificacao#rf0201) | Agendar reunião da comissão | POST /meetings |
+| [RF02.02](Especificacao#rf0202) | Selecionar e convidar integrantes no agendamento | POST /meetings, campo inviteeIds |
+| [RF02.03](Especificacao#rf0203) | Responder convite de reunião | PATCH /meetings/:meetingId/invitation |
+| [RF02.04](Especificacao#rf0204) | Registrar entrada | PATCH /meetings/:meetingId/attendance com action=ENTER |
+| [RF02.05](Especificacao#rf0205) | Registrar saída | PATCH /meetings/:meetingId/attendance com action=EXIT |
+| [RF02.06](Especificacao#rf0206) | Consultar e compartilhar lista de presença | GET /meetings/:meetingId/attendance |
+| [RF02.07](Especificacao#rf0207) | Criar ou corrigir ata | POST /meetings/:meetingId/minutes |
+| [RF02.08](Especificacao#rf0208) | Submeter ata para aprovação | POST /meetings/:meetingId/minutes/submit |
+| [RF02.09](Especificacao#rf0209) | Aprovar ou solicitar correção da versão da ata | PATCH /meetings/:meetingId/minutes/approval |
+| [RF02.10](Especificacao#rf0210) | Gerar PDF da ata salva | HEAD/GET /meetings/:meetingId/minutes/pdf; POST /auth/download-ticket |
 
 ## 5. Regras de negócio
 
@@ -48,9 +46,9 @@ Cada ficha tem campos/ações de interface, pré-condições, entradas, fluxo, e
 
 ## 6. Diagrama de classes
 
-![Classes do domínio](https://github.com/skzun/BRTPDS2/blob/0404e4322e01ab320a4a1cfd3d40a6dbcabc7846/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/classes-reunioes.svg?raw=true)
+![Classes do domínio](https://github.com/skzun/BRTPDS2/blob/d3b9c319e107551534444f80d35011cae8f8b789/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/classes-reunioes.svg?raw=true)
 
-![Operações dos módulos](https://github.com/skzun/BRTPDS2/blob/0404e4322e01ab320a4a1cfd3d40a6dbcabc7846/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/classes-servicos.svg?raw=true)
+![Operações dos módulos](https://github.com/skzun/BRTPDS2/blob/d3b9c319e107551534444f80d35011cae8f8b789/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/classes-servicos.svg?raw=true)
 
 ### 6.1. Dicionário das classes
 
@@ -58,11 +56,11 @@ Cada ficha tem campos/ações de interface, pré-condições, entradas, fluxo, e
 
 ## 7. Diagrama relacional
 
-![Tabelas de reunião](https://github.com/skzun/BRTPDS2/blob/0404e4322e01ab320a4a1cfd3d40a6dbcabc7846/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/relacional-reunioes.svg?raw=true)
+![Tabelas de reunião](https://github.com/skzun/BRTPDS2/blob/d3b9c319e107551534444f80d35011cae8f8b789/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/relacional-reunioes.svg?raw=true)
 
 ### 7.1. Dicionário relacional
 
-[Dicionário físico completo](Dicionario-do-Banco) e [snapshot extraído do DDL](https://github.com/skzun/BRTPDS2/blob/0404e4322e01ab320a4a1cfd3d40a6dbcabc7846/docs/modelo-fisico.snapshot.json). Inclui FKs compostas, ações de exclusão, UNIQUE, CHECK e índices. O conjunto UUID[] de aprovadores não tem FK individual; coerência depende das rotas. Não há CHECK SQL de ordem de presença; há validação na API.
+[Dicionário físico completo](Dicionario-do-Banco) e [snapshot extraído do DDL](https://github.com/skzun/BRTPDS2/blob/d3b9c319e107551534444f80d35011cae8f8b789/docs/modelo-fisico.snapshot.json). Inclui FKs compostas, ações de exclusão, UNIQUE, CHECK e índices. O conjunto UUID[] de aprovadores não tem FK individual; coerência depende das rotas. Não há CHECK SQL de ordem de presença; há validação na API.
 
 ## 8. Contrato da API e sincronização
 
@@ -72,16 +70,16 @@ GET /sync retorna coleções autorizadas por papel/vínculo/histórico. O app su
 
 ## 9. Requisitos não funcionais
 
-[RNF01–RNF17 na especificação](Incremento-1#8-requisitos-não-funcionais): autenticação/autorização, integridade/concorrência, persistência confirmada, privacidade, compatibilidade, acessibilidade, desempenho medido, operação e PDF. Metas não medidas são declaradas pendentes; máscaras e seleção de tema ficam como funcionalidades.
+[RNF01–RNF17 na especificação](Especificacao#8-requisitos-não-funcionais): autenticação/autorização, integridade/concorrência, persistência confirmada, privacidade, compatibilidade, acessibilidade, desempenho medido, operação e PDF. Metas não medidas são declaradas pendentes; máscaras e seleção de tema ficam como funcionalidades.
 
 ## 10. Diagramas de sequência
 
 | Fluxo | Diagrama |
 | --- | --- |
-| RF02.01–02.03: agendar, convidar e responder | [SQ08](https://github.com/skzun/BRTPDS2/blob/0404e4322e01ab320a4a1cfd3d40a6dbcabc7846/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-agendamento.svg) |
-| RF02.04–02.06: entrada, saída e consulta de presença | [SQ09](https://github.com/skzun/BRTPDS2/blob/0404e4322e01ab320a4a1cfd3d40a6dbcabc7846/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-presenca.svg) |
-| RF02.07–02.09: rascunho, submissão e decisão | [SQ10](https://github.com/skzun/BRTPDS2/blob/0404e4322e01ab320a4a1cfd3d40a6dbcabc7846/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-ata.svg) |
-| RF02.10: PDF, acesso, versão e ticket | [SQ11](https://github.com/skzun/BRTPDS2/blob/0404e4322e01ab320a4a1cfd3d40a6dbcabc7846/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-pdf.svg) |
+| RF02.01–02.03: agendar, convidar e responder | [SQ08](https://github.com/skzun/BRTPDS2/blob/d3b9c319e107551534444f80d35011cae8f8b789/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-agendamento.svg) |
+| RF02.04–02.06: entrada, saída e consulta de presença | [SQ09](https://github.com/skzun/BRTPDS2/blob/d3b9c319e107551534444f80d35011cae8f8b789/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-presenca.svg) |
+| RF02.07–02.09: rascunho, submissão e decisão | [SQ10](https://github.com/skzun/BRTPDS2/blob/d3b9c319e107551534444f80d35011cae8f8b789/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-ata.svg) |
+| RF02.10: PDF, acesso, versão e ticket | [SQ11](https://github.com/skzun/BRTPDS2/blob/d3b9c319e107551534444f80d35011cae8f8b789/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-pdf.svg) |
 
 Consulta/compartilhamento de presença não é a mesma escrita de entrada/saída: ler a lista usa GET, com autorização por gestão/convite, e não altera presença. Fontes UML em ../../docs/Diagramas/ENTREGA_DEFINITIVA/fontes.
 
@@ -89,11 +87,7 @@ Consulta/compartilhamento de presença não é a mesma escrita de entrada/saída
 
 | Origem declarada | RF | Dados principais | Evidência automatizada existente |
 | --- | --- | --- | --- |
-| Slide5 | RF02.01–02.02 | meetings, meeting_invitations | backend/test/meetings.test.js; mobile/test/meetings.test.js |
-| Slide6 | RF02.03–02.05 | meeting_invitations, meeting_attendance | backend/test/meetings.test.js |
-| Slide7 | RF02.06–02.09 | attendance, minutes, approvals | backend/test/meetings.test.js; mobile/test/meetings.test.js |
 | Extensão registrada em22/10/2026 | RF02.10 | Consulta das coleções e download_tickets | Testes PDF mobile/backend e security.test.js |
-| Slides8/10 | Compatibilidade/documentos | Diagramas, fichas, dicionários e testes | Exportação JS registrada; aparelhos pendentes |
 
 ## 12. Critérios e roteiro de aceitação
 
@@ -122,14 +116,13 @@ Estado de todos os cenários abaixo nesta revisão documental: **roteiro, não e
 | CA19 | Exporta texto longo, acentos e fuso identificado | Paginação e português legíveis, sem cortes |
 | CA20 | Tenta versão antiga, usuário sem acesso e ticket expirado | Conflito/negação/expiração sem baixar dado não autorizado |
 
-## 13. Preparar e demonstrar o incremento
+## 13. Preparar e demonstrar o módulo
 
-1. Atualizar checkout/dependências, preencher .env real de API/OAuth/SMTP e iniciar banco/API conforme [README](https://github.com/skzun/BRTPDS2/blob/0404e4322e01ab320a4a1cfd3d40a6dbcabc7846/README.md). Boot migra sem seed automático; dados fictícios são preparação explícita.
+1. Atualizar checkout/dependências, preencher .env real de API/OAuth/SMTP e iniciar banco/API conforme [README](https://github.com/skzun/BRTPDS2/blob/d3b9c319e107551534444f80d35011cae8f8b789/README.md). Boot migra sem seed automático; dados fictícios são preparação explícita.
 2. Instalar novo development build por causa de SecureStore/biometria. Google exige assinatura/SHA-1 e Client IDs compatíveis. Não usar Expo Go para autenticação Google nativa.
 3. Preparar contas distintas e organização aprovada; confirmar vínculos e coordenador no banco. Não usar estado local antigo como prova de permissão.
 4. Em mobile, executar npm run tunnel, manter processo aberto e usar QR atual no Synple. Túnel Expo sozinho não expõe a API.
-5. Demonstrar CA01–CA20 e registrar resultado real. [Verificação anterior de código](https://github.com/skzun/BRTPDS2/blob/0404e4322e01ab320a4a1cfd3d40a6dbcabc7846/docs/VERIFICACAO_CORRECOES.md); [revisão documental](https://github.com/skzun/BRTPDS2/blob/0404e4322e01ab320a4a1cfd3d40a6dbcabc7846/docs/VERIFICACAO_DOCUMENTACAO.md).
+5. Demonstrar CA01–CA20 e registrar resultado real. [Verificação anterior de código](https://github.com/skzun/BRTPDS2/blob/d3b9c319e107551534444f80d35011cae8f8b789/docs/VERIFICACAO_CORRECOES.md); [revisão documental](https://github.com/skzun/BRTPDS2/blob/d3b9c319e107551534444f80d35011cae8f8b789/docs/VERIFICACAO_DOCUMENTACAO.md).
 
 ### Pendências externas ao código
 
-Validar regra de coordenador, dados adicionais de reunião, retenção e acessibilidade com a comunidade; preencher o formulário institucional quando fornecido; testar aparelhos/envio real de e-mail/Google/biometria. Não registrar entrevista ou teste manual como feito sem evidência.

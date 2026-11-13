@@ -2,7 +2,7 @@
 
 ## Execução de 13/11/2026
 
-Checkout `0404e4322e01ab320a4a1cfd3d40a6dbcabc7846`, PostgreSQL 16 local, schemas temporários, sem e-mail real.
+Checkout `d3b9c319e107551534444f80d35011cae8f8b789`, PostgreSQL 16 local, schemas temporários, sem e-mail real.
 
 | Verificação | Resultado |
 | --- | --- |
@@ -46,4 +46,4 @@ node scripts/validate-documentation.cjs
 
 Use banco de desenvolvimento/teste com permissão para schemas temporários. Registre data, revisão, comandos, saídas e limitações. Não alterar contas reais para satisfazer testes.
 
-Não foram realizados nesta revisão build/instalação de APK ou IPA, testes visuais no celular, OAuth real, entrega SMTP real, biometria ou ensaio de desempenho. As últimas mudanças de acesso sem convite e fusos de Dia todo precisam de testes específicos. Consulte [Pendências](Estado-atual-e-pendencias) e o [roteiro físico](Validacao-em-Aparelhos). Relatórios anteriores permanecem acessíveis em [Verificação do incremento 3](Verificacao-Incremento-3), com suas datas e condições.
+Não foram realizados nesta revisão build/instalação de APK ou IPA, testes visuais no celular, OAuth real, entrega SMTP real, biometria ou ensaio de desempenho. As últimas mudanças de acesso sem convite e fusos de Dia todo precisam de testes específicos. Consulte [Pendências](Estado-atual-e-pendencias) e o [roteiro físico](Validacao-em-Aparelhos). Relatórios anteriores permanecem acessíveis em Verificação do módulo 3, com suas datas e condições.
