@@ -1,6 +1,6 @@
 # Versões configuradas
 
-Extraídas dos manifests e lockfiles do checkout d3b9c319e107551534444f80d35011cae8f8b789. Não equivalem à versão instalada em um aparelho nem à versão efetiva do servidor em execução.
+Extraídas dos manifests e lockfiles do checkout 2b302c15c8998aced469dae885c3b44c670f003d. Não equivalem à versão instalada em um aparelho nem à versão efetiva do servidor em execução.
 
 ## mobile
 

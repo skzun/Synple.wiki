@@ -1,8 +1,8 @@
-> Referência documental do código d3b9c31, com erratas editoriais desta revisão. Para alterações recentes e limites de validação, consulte [Estado atual e pendências](Estado-atual-e-pendencias).
+> Referência documental do código 2b302c1, com erratas editoriais desta revisão. Para alterações recentes e limites de validação, consulte [Estado atual e pendências](Estado-atual-e-pendencias).
 
 # Documentação técnica — Synple
 
-Revisão consolidada: 06/11/2026. A referência técnica é a [especificação principal](Especificacao), complementada pelo [Módulo 3](Votacoes-Relatorio-e-Manual). Esta página funciona como índice operacional.
+Revisão consolidada: 06/11/2026. A referência técnica é a [especificação principal](Especificacao), complementada pelo [Incremento 3](Votacoes-Relatorio-e-Manual). Esta página funciona como índice operacional.
 
 ## Estrutura implementada
 
@@ -11,7 +11,7 @@ Revisão consolidada: 06/11/2026. A referência técnica é a [especificação p
 - PostgreSQL16: esquema/migrações idempotentes e volume Docker persistente.
 - scripts: detecção de IP, inicialização e dois túneis de desenvolvimento.
 
-Android7/API24+ e iOS16.4+. [Todas as versões declaradas/resolvidas](https://github.com/skzun/BRTPDS2/blob/d3b9c319e107551534444f80d35011cae8f8b789/docs/tecnologias-versoes.md). Não há Sequelize, JWT de sessão ou autenticação por senha no AsyncStorage.
+Android7/API24+ e iOS16.4+. [Todas as versões declaradas/resolvidas](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/docs/tecnologias-versoes.md). Não há Sequelize, JWT de sessão ou autenticação por senha no AsyncStorage.
 
 ## Contratos atuais
 
@@ -29,9 +29,9 @@ Votações independentes da ata permitem ao coordenador/proprietário abrir e en
 
 ## Guias e evidências
 
-- [Como iniciar e preparar outro computador](https://github.com/skzun/BRTPDS2/blob/d3b9c319e107551534444f80d35011cae8f8b789/README.md), [Docker](https://github.com/skzun/BRTPDS2/blob/d3b9c319e107551534444f80d35011cae8f8b789/docs/guias/COMO_RODAR_DOCKER.md), [tutorial do app](https://github.com/skzun/BRTPDS2/blob/d3b9c319e107551534444f80d35011cae8f8b789/docs/guias/GUIA_USO_E_INICIALIZACAO.md).
-- [Google](https://github.com/skzun/BRTPDS2/blob/d3b9c319e107551534444f80d35011cae8f8b789/docs/guias/LOGIN_COM_GOOGLE.md), [SMTP/recuperação](Email-e-Recuperacao).
-- [Dicionário físico completo](Dicionario-do-Banco), [classes/operações](Dicionario-de-Classes), [diagramas](https://github.com/skzun/BRTPDS2/blob/d3b9c319e107551534444f80d35011cae8f8b789/docs/Diagramas/Diagramas_Casos_de_Uso.md).
-- [Resultados da revisão de código](https://github.com/skzun/BRTPDS2/blob/d3b9c319e107551534444f80d35011cae8f8b789/docs/VERIFICACAO_CORRECOES.md), [verificação documental](https://github.com/skzun/BRTPDS2/blob/d3b9c319e107551534444f80d35011cae8f8b789/docs/VERIFICACAO_DOCUMENTACAO.md).
+- [Como iniciar e preparar outro computador](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/README.md), [Docker](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/docs/guias/COMO_RODAR_DOCKER.md), [tutorial do app](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/docs/guias/GUIA_USO_E_INICIALIZACAO.md).
+- [Google](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/docs/guias/LOGIN_COM_GOOGLE.md), [SMTP/recuperação](Email-e-Recuperacao).
+- [Dicionário físico completo](Dicionario-do-Banco), [classes/operações](Dicionario-de-Classes), [diagramas](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/docs/Diagramas/Diagramas_Casos_de_Uso.md).
+- [Resultados da revisão de código](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/docs/VERIFICACAO_CORRECOES.md), [verificação documental](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/docs/VERIFICACAO_DOCUMENTACAO.md).
 
 O boot normal aplica migrações e preserva senhas, sem seed automático. Novos módulos de biometria/SecureStore exigem novo development build; alterações só de PDF não devem ser confundidas com essa atualização. Túnel temporário não é hospedagem estável. Os limites de autorização, validação, cascatas e retenção estão na seção11 da especificação, sem prometer proteções não implementadas.

@@ -1,6 +1,6 @@
 # Estado atual e pendências
 
-Revisão do código `d3b9c319e107551534444f80d35011cae8f8b789`, em 13/11/2026. Esta página prevalece sobre descrições anteriores das áreas alteradas recentemente. As pendências abaixo foram identificadas por leitura do código; não foram corrigidas nesta atualização documental.
+Revisão do código `2b302c15c8998aced469dae885c3b44c670f003d`, em 13/11/2026. Esta página prevalece sobre descrições anteriores das áreas alteradas recentemente. As pendências abaixo foram identificadas por leitura do código; não foram corrigidas nesta atualização documental.
 
 ## Conferência de 13/11/2026
 

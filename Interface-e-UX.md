@@ -1,4 +1,4 @@
-> Referência documental do código d3b9c31, com erratas editoriais desta revisão. Para alterações recentes e limites de validação, consulte [Estado atual e pendências](Estado-atual-e-pendencias).
+> Referência documental do código 2b302c1, com erratas editoriais desta revisão. Para alterações recentes e limites de validação, consulte [Estado atual e pendências](Estado-atual-e-pendencias).
 
 # Contrato das interfaces do Synple
 

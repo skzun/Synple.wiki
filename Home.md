@@ -14,9 +14,9 @@ O aplicativo utiliza uma API Node.js e PostgreSQL. Login, consultas e alteraçõ
 
 ## Documentação técnica
 
-- [Especificação: requisitos, casos de uso e RNFs](Especificacao)
-- [Reuniões, presença e atas](Reunioes-e-Atas)
-- [Votações, relatório e manual](Votacoes-Relatorio-e-Manual)
+- [Especificação (Incremento 1): requisitos, casos de uso e RNFs](Especificacao)
+- [Reuniões, presença e atas (Incremento 2)](Reunioes-e-Atas)
+- [Votações, relatório e manual (Incremento 3)](Votacoes-Relatorio-e-Manual)
 - [Matriz dos 49 requisitos](Rastreabilidade)
 - [Diagramas](Diagramas), [classes](Dicionario-de-Classes) e [banco de dados](Dicionario-do-Banco)
 - [Interfaces](Interface-e-UX), [arquitetura](Arquitetura-e-Tecnologias), [padrões de código](Padroes-de-Codigo) e [análise de mercado](Analise-de-Mercado)
@@ -31,4 +31,4 @@ Abra uma issue descrevendo o problema ou a proposta, crie um branch a partir de 
 
 Os documentos técnicos ficam em `BRTPDS2/docs`; o código em `BRTPDS2/Synple`. A Wiki é uma publicação dessas fontes, com orientações operacionais e uma revisão do estado atual. Consulte o [mapa de pastas](Organizacao-do-Projeto).
 
-Referência do código revisado: [d3b9c319e107551534444f80d35011cae8f8b789](https://github.com/skzun/BRTPDS2/blob/d3b9c319e107551534444f80d35011cae8f8b789/). Resultados de verificações anteriores têm suas próprias datas e não substituem validação da versão instalada. Testes físicos em aparelhos e entrevistas com usuários ainda não foram registrados.
+Referência do código revisado: [2b302c15c8998aced469dae885c3b44c670f003d](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/). Resultados de verificações anteriores têm suas próprias datas e não substituem validação da versão instalada. Testes físicos em aparelhos e entrevistas com usuários ainda não foram registrados.

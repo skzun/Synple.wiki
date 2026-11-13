@@ -1,4 +1,4 @@
-> Referência documental do código d3b9c31, com erratas editoriais desta revisão. Para alterações recentes e limites de validação, consulte [Estado atual e pendências](Estado-atual-e-pendencias).
+> Referência documental do código 2b302c1, com erratas editoriais desta revisão. Para alterações recentes e limites de validação, consulte [Estado atual e pendências](Estado-atual-e-pendencias).
 
 # Onde está cada coisa
 
@@ -69,12 +69,12 @@ BRTPDS2/
 | `Synple/scripts/validate-documentation.cjs` | Links, fichas, diagramas e correspondência do dicionário com o DDL. |
 | `Synple/scripts/generate-*.cjs` | Geradores de dicionários, especificação e diagramas. Podem sobrescrever documentos; revisar o diff após executar. |
 | `Synple/scripts/delivery-requirements.cjs`, `delivery-uml.cjs` | Dados auxiliares dos geradores para a entrega. |
-| `Synple/scripts/consolidate-documentation.cjs` | Gerador dos índices consolidados e texto do módulo 2. |
+| `Synple/scripts/consolidate-documentation.cjs` | Gerador dos índices consolidados e texto do incremento 2. |
 | `Synple/scripts/documentation-locations.json`, `documentation-paths.cjs` | Mapa de realocações e adaptação de links dos templates legados. |
 | `Synple/scripts/organize-documentation.cjs` | Migração documental desta organização. Sem `--apply`, só apresenta o plano; não é comando de inicialização. |
 | `Synple/scripts/inventory-project.cjs` | Inventário por caminho/tamanho e duplicatas por hash, sem conteúdo de `.env`. |
 
-Execute `npm run dev:tunnel` dentro de **Synple**; execute `iniciar.ps1` dentro de **BRTPDS2**. O procedimento completo está no [guia atual](https://github.com/skzun/BRTPDS2/blob/d3b9c319e107551534444f80d35011cae8f8b789/docs/guias/COMO_RODAR_DOCKER.md). Use o Compose da raiz com o inicializador; a configuração dentro de Synple está preservada para revisão e tem diferenças, portanto não é uma cópia intercambiável.
+Execute `npm run dev:tunnel` dentro de **Synple**; execute `iniciar.ps1` dentro de **BRTPDS2**. O procedimento completo está no [guia atual](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/docs/guias/COMO_RODAR_DOCKER.md). Use o Compose da raiz com o inicializador; a configuração dentro de Synple está preservada para revisão e tem diferenças, portanto não é uma cópia intercambiável.
 
 ## Configurações, gerados e dados
 
@@ -88,8 +88,8 @@ Execute `npm run dev:tunnel` dentro de **Synple**; execute `iniciar.ps1` dentro 
 - `.git`: histórico e metadados do repositório; não remover como limpeza de arquivos.
 - O banco em uso fica no volume Docker configurado, não na pasta `docs` nem no arquivo `.tar`. Não executar remoção de volumes para organizar o código.
 
-O [inventário](https://github.com/skzun/BRTPDS2/blob/d3b9c319e107551534444f80d35011cae8f8b789/docs/INVENTARIO_ARQUIVOS.md) lista os arquivos próprios um a um; o [JSON](https://github.com/skzun/BRTPDS2/blob/d3b9c319e107551534444f80d35011cae8f8b789/docs/INVENTARIO_ARQUIVOS.json) permite consultar os mesmos metadados por ferramentas. O índice Git ainda pode mostrar caminhos antigos até que as movimentações sejam adicionadas ao próximo commit.
+O [inventário](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/docs/INVENTARIO_ARQUIVOS.md) lista os arquivos próprios um a um; o [JSON](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/docs/INVENTARIO_ARQUIVOS.json) permite consultar os mesmos metadados por ferramentas. O índice Git ainda pode mostrar caminhos antigos até que as movimentações sejam adicionadas ao próximo commit.
 
 ## Pacote dos diagramas
 
-Use [ENTREGA_DEFINITIVA](Diagramas), com 33 fontes e 33 imagens. Os cinco modelos antigos estão em [VERSOES_ANTERIORES](https://github.com/skzun/BRTPDS2/blob/d3b9c319e107551534444f80d35011cae8f8b789/docs/Diagramas/VERSOES_ANTERIORES/README.md). O comando `node Synple/scripts/index-diagrams.cjs` atualiza o índice e o manifesto depois da revisão dos modelos. As realocações estão registradas em `Synple/scripts/diagram-locations.json`.
+Use [ENTREGA_DEFINITIVA](Diagramas), com 33 fontes e 33 imagens. Os cinco modelos antigos estão em [VERSOES_ANTERIORES](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/docs/Diagramas/VERSOES_ANTERIORES/README.md). O comando `node Synple/scripts/index-diagrams.cjs` atualiza o índice e o manifesto depois da revisão dos modelos. As realocações estão registradas em `Synple/scripts/diagram-locations.json`.

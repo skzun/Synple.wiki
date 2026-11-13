@@ -1,6 +1,6 @@
-> Referência documental do código d3b9c31, com erratas editoriais desta revisão. Para alterações recentes e limites de validação, consulte [Estado atual e pendências](Estado-atual-e-pendencias).
+> Referência documental do código 2b302c1, com erratas editoriais desta revisão. Para alterações recentes e limites de validação, consulte [Estado atual e pendências](Estado-atual-e-pendencias).
 
-# Synple — Módulo 2: reuniões das comissões
+# Synple — Reuniões, presença e atas (Incremento 2)
 
 Revisão: 30/10/2026. Este documento é o índice de módulo e roteiro de aceite. Os contratos completos são mantidos na [especificação principal](Especificacao), para não repetir versões divergentes.
 
@@ -14,7 +14,7 @@ Coordenador atual da comissão ou proprietário da organização gere reunião/a
 
 ## 3. Diagrama de casos de uso
 
-![Casos de uso](https://github.com/skzun/BRTPDS2/blob/d3b9c319e107551534444f80d35011cae8f8b789/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/uc-reunioes.svg?raw=true)
+![Casos de uso](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/uc-reunioes.svg?raw=true)
 
 ## 4. Requisitos funcionais no formulário de caso de uso
 
@@ -46,9 +46,9 @@ Cada ficha tem campos/ações de interface, pré-condições, entradas, fluxo, e
 
 ## 6. Diagrama de classes
 
-![Classes do domínio](https://github.com/skzun/BRTPDS2/blob/d3b9c319e107551534444f80d35011cae8f8b789/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/classes-reunioes.svg?raw=true)
+![Classes do domínio](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/classes-reunioes.svg?raw=true)
 
-![Operações dos módulos](https://github.com/skzun/BRTPDS2/blob/d3b9c319e107551534444f80d35011cae8f8b789/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/classes-servicos.svg?raw=true)
+![Operações dos módulos](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/classes-servicos.svg?raw=true)
 
 ### 6.1. Dicionário das classes
 
@@ -56,11 +56,11 @@ Cada ficha tem campos/ações de interface, pré-condições, entradas, fluxo, e
 
 ## 7. Diagrama relacional
 
-![Tabelas de reunião](https://github.com/skzun/BRTPDS2/blob/d3b9c319e107551534444f80d35011cae8f8b789/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/relacional-reunioes.svg?raw=true)
+![Tabelas de reunião](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/relacional-reunioes.svg?raw=true)
 
 ### 7.1. Dicionário relacional
 
-[Dicionário físico completo](Dicionario-do-Banco) e [snapshot extraído do DDL](https://github.com/skzun/BRTPDS2/blob/d3b9c319e107551534444f80d35011cae8f8b789/docs/modelo-fisico.snapshot.json). Inclui FKs compostas, ações de exclusão, UNIQUE, CHECK e índices. O conjunto UUID[] de aprovadores não tem FK individual; coerência depende das rotas. Não há CHECK SQL de ordem de presença; há validação na API.
+[Dicionário físico completo](Dicionario-do-Banco) e [snapshot extraído do DDL](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/docs/modelo-fisico.snapshot.json). Inclui FKs compostas, ações de exclusão, UNIQUE, CHECK e índices. O conjunto UUID[] de aprovadores não tem FK individual; coerência depende das rotas. Não há CHECK SQL de ordem de presença; há validação na API.
 
 ## 8. Contrato da API e sincronização
 
@@ -76,10 +76,10 @@ GET /sync retorna coleções autorizadas por papel/vínculo/histórico. O app su
 
 | Fluxo | Diagrama |
 | --- | --- |
-| RF02.01–02.03: agendar, convidar e responder | [SQ08](https://github.com/skzun/BRTPDS2/blob/d3b9c319e107551534444f80d35011cae8f8b789/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-agendamento.svg) |
-| RF02.04–02.06: entrada, saída e consulta de presença | [SQ09](https://github.com/skzun/BRTPDS2/blob/d3b9c319e107551534444f80d35011cae8f8b789/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-presenca.svg) |
-| RF02.07–02.09: rascunho, submissão e decisão | [SQ10](https://github.com/skzun/BRTPDS2/blob/d3b9c319e107551534444f80d35011cae8f8b789/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-ata.svg) |
-| RF02.10: PDF, acesso, versão e ticket | [SQ11](https://github.com/skzun/BRTPDS2/blob/d3b9c319e107551534444f80d35011cae8f8b789/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-pdf.svg) |
+| RF02.01–02.03: agendar, convidar e responder | [SQ08](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-agendamento.svg) |
+| RF02.04–02.06: entrada, saída e consulta de presença | [SQ09](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-presenca.svg) |
+| RF02.07–02.09: rascunho, submissão e decisão | [SQ10](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-ata.svg) |
+| RF02.10: PDF, acesso, versão e ticket | [SQ11](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/seq-pdf.svg) |
 
 Consulta/compartilhamento de presença não é a mesma escrita de entrada/saída: ler a lista usa GET, com autorização por gestão/convite, e não altera presença. Fontes UML em ../../docs/Diagramas/ENTREGA_DEFINITIVA/fontes.
 
@@ -116,13 +116,13 @@ Estado de todos os cenários abaixo nesta revisão documental: **roteiro, não e
 | CA19 | Exporta texto longo, acentos e fuso identificado | Paginação e português legíveis, sem cortes |
 | CA20 | Tenta versão antiga, usuário sem acesso e ticket expirado | Conflito/negação/expiração sem baixar dado não autorizado |
 
-## 13. Preparar e demonstrar o módulo
+## 13. Preparar e demonstrar o incremento
 
-1. Atualizar checkout/dependências, preencher .env real de API/OAuth/SMTP e iniciar banco/API conforme [README](https://github.com/skzun/BRTPDS2/blob/d3b9c319e107551534444f80d35011cae8f8b789/README.md). Boot migra sem seed automático; dados fictícios são preparação explícita.
+1. Atualizar checkout/dependências, preencher .env real de API/OAuth/SMTP e iniciar banco/API conforme [README](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/README.md). Boot migra sem seed automático; dados fictícios são preparação explícita.
 2. Instalar novo development build por causa de SecureStore/biometria. Google exige assinatura/SHA-1 e Client IDs compatíveis. Não usar Expo Go para autenticação Google nativa.
 3. Preparar contas distintas e organização aprovada; confirmar vínculos e coordenador no banco. Não usar estado local antigo como prova de permissão.
 4. Em mobile, executar npm run tunnel, manter processo aberto e usar QR atual no Synple. Túnel Expo sozinho não expõe a API.
-5. Demonstrar CA01–CA20 e registrar resultado real. [Verificação anterior de código](https://github.com/skzun/BRTPDS2/blob/d3b9c319e107551534444f80d35011cae8f8b789/docs/VERIFICACAO_CORRECOES.md); [revisão documental](https://github.com/skzun/BRTPDS2/blob/d3b9c319e107551534444f80d35011cae8f8b789/docs/VERIFICACAO_DOCUMENTACAO.md).
+5. Demonstrar CA01–CA20 e registrar resultado real. [Verificação anterior de código](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/docs/VERIFICACAO_CORRECOES.md); [revisão documental](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/docs/VERIFICACAO_DOCUMENTACAO.md).
 
 ### Pendências externas ao código
 

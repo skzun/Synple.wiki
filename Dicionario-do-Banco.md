@@ -1,4 +1,4 @@
-> Referência documental do código d3b9c31, com erratas editoriais desta revisão. Para alterações recentes e limites de validação, consulte [Estado atual e pendências](Estado-atual-e-pendencias).
+> Referência documental do código 2b302c1, com erratas editoriais desta revisão. Para alterações recentes e limites de validação, consulte [Estado atual e pendências](Estado-atual-e-pendencias).
 
 # Dicionário físico do PostgreSQL — Synple
 
@@ -10,7 +10,7 @@ Cada tabela tem finalidade, todas as colunas, nulabilidade, defaults, restriçõ
 
 ## Chaves primárias: seed e incremento
 
-Nenhuma tabela usa chave auto incrementável (`SERIAL`, `IDENTITY` ou sequência). Por isso **não há seed nem incremento a definir**. As chaves são UUID gerados pelo PostgreSQL com `gen_random_uuid()` (aleatórios, não sequenciais), hashes, chaves compostas ou valores fixos, conforme a tabela abaixo (extraída do [snapshot do DDL](https://github.com/skzun/BRTPDS2/blob/d3b9c319e107551534444f80d35011cae8f8b789/docs/modelo-fisico.snapshot.json)).
+Nenhuma tabela usa chave auto incrementável (`SERIAL`, `IDENTITY` ou sequência). Por isso **não há seed nem incremento a definir**. As chaves são UUID gerados pelo PostgreSQL com `gen_random_uuid()` (aleatórios, não sequenciais), hashes, chaves compostas ou valores fixos, conforme a tabela abaixo (extraída do [snapshot do DDL](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/docs/modelo-fisico.snapshot.json)).
 
 | Tabela | Chave primária | Tipo | Geração do valor |
 | --- | --- | --- | --- |
