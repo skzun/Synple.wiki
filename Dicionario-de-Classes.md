@@ -1,4 +1,4 @@
-> Referência documental do código 2b302c1, com erratas editoriais desta revisão. Para alterações recentes e limites de validação, consulte [Estado atual e pendências](Estado-atual-e-pendencias).
+> Referência documental do código c8fc9f1, com erratas editoriais desta revisão. Para alterações recentes e limites de validação, consulte [Estado atual e pendências](Estado-atual-e-pendencias).
 
 # Dicionário de classes, atributos e operações — Synple
 
@@ -311,11 +311,11 @@ Semântica, nulabilidade, default, domínio e restrições detalhados na tabela 
 
 ## Classes de projeto do Incremento 3
 
-Correspondem ao [diagrama de classes do Incremento 3](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/classes-incremento-3.svg), feito a partir do código (revisão de 13/11/2026). Componentes React são funções com estado (`useState`/`useRef`): os atributos abaixo são esse estado; os métodos são as funções internas chamadas pela interface. Módulos são arquivos que exportam funções. `RequestError` é a única classe JavaScript declarada com `class`.
+Correspondem ao [diagrama de classes do Incremento 3](https://github.com/skzun/Synple/blob/c8fc9f17c3af55e451343d62d182ba59d6dffdff/docs/Diagramas/ENTREGA_DEFINITIVA/renderizados/classes-incremento-3.svg), feito a partir do código (revisão de 13/11/2026). Componentes React são funções com estado (`useState`/`useRef`): os atributos abaixo são esse estado; os métodos são as funções internas chamadas pela interface. Módulos são arquivos que exportam funções. `RequestError` é a única classe JavaScript declarada com `class`.
 
 ### MeetingCard «component»
 
-Fonte: [MeetingsScreen.js](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/Synple/mobile/src/screens/MeetingsScreen.js), função `MeetingCard`.
+Fonte: [MeetingsScreen.js](https://github.com/skzun/Synple/blob/c8fc9f17c3af55e451343d62d182ba59d6dffdff/Synple/mobile/src/screens/MeetingsScreen.js), função `MeetingCard`.
 
 | Atributo | Tipo | Descrição |
 | --- | --- | --- |
@@ -339,19 +339,19 @@ Fonte: [MeetingsScreen.js](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998ac
 
 ### MeetingsScreen «component»
 
-Fonte: [MeetingsScreen.js](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/Synple/mobile/src/screens/MeetingsScreen.js). Atributos: `selectedCommissionId: UUID` (comissão do agendamento) e `creating: Boolean` (formulário aberto). Método: `MeetingsScreen(props): JSX.Element`, que lista um `MeetingCard` por reunião (composição 1 para 0..*).
+Fonte: [MeetingsScreen.js](https://github.com/skzun/Synple/blob/c8fc9f17c3af55e451343d62d182ba59d6dffdff/Synple/mobile/src/screens/MeetingsScreen.js). Atributos: `selectedCommissionId: UUID` (comissão do agendamento) e `creating: Boolean` (formulário aberto). Método: `MeetingsScreen(props): JSX.Element`, que lista um `MeetingCard` por reunião (composição 1 para 0..*).
 
 ### MeetingParticipationScreen «component»
 
-Fonte: [MeetingParticipationScreen.js](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/Synple/mobile/src/screens/MeetingParticipationScreen.js). Atributos: `meetings: ParticipationRow[]` (linhas do relatório), `loading: Boolean`, `error: String`. Método: `refresh(): Promise<void>`, que chama `fetchMeetingParticipationReportWithApi()` e atualiza a lista.
+Fonte: [MeetingParticipationScreen.js](https://github.com/skzun/Synple/blob/c8fc9f17c3af55e451343d62d182ba59d6dffdff/Synple/mobile/src/screens/MeetingParticipationScreen.js). Atributos: `meetings: ParticipationRow[]` (linhas do relatório), `loading: Boolean`, `error: String`. Método: `refresh(): Promise<void>`, que chama `fetchMeetingParticipationReportWithApi()` e atualiza a lista.
 
 ### ManualScreen «component»
 
-Fonte: [ManualScreen.js](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/Synple/mobile/src/screens/ManualScreen.js). Atributo: `TOPICS: String[][]` (pares título/conteúdo do manual). Método: `ManualScreen(): JSX.Element`, que desenha um cartão por tópico sem acessar a API.
+Fonte: [ManualScreen.js](https://github.com/skzun/Synple/blob/c8fc9f17c3af55e451343d62d182ba59d6dffdff/Synple/mobile/src/screens/ManualScreen.js). Atributo: `TOPICS: String[][]` (pares título/conteúdo do manual). Método: `ManualScreen(): JSX.Element`, que desenha um cartão por tópico sem acessar a API.
 
 ### App «component»
 
-Fonte: [App.js](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/Synple/mobile/App.js). Atributos usados no incremento: `data: Snapshot` e `activeUserId: UUID`.
+Fonte: [App.js](https://github.com/skzun/Synple/blob/c8fc9f17c3af55e451343d62d182ba59d6dffdff/Synple/mobile/App.js). Atributos usados no incremento: `data: Snapshot` e `activeUserId: UUID`.
 
 | Método | Retorno | Responsabilidade |
 | --- | --- | --- |
@@ -365,11 +365,11 @@ Fonte: [App.js](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885
 
 ### ApiClient «module»
 
-Fonte: [api.js](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/Synple/mobile/src/services/api.js). Funções do incremento: `saveMeetingMinutesWithApi`, `submitMeetingMinutesWithApi`, `approveMeetingMinutesWithApi`, `createMeetingVoteWithApi`, `castMeetingVoteWithApi`, `closeMeetingVoteWithApi`, `fetchMeetingParticipationReportWithApi` e `authorizePdfDownload`. Todas enviam o token Bearer da sessão e devolvem `Result` (`{success:true,...}` ou `{success:false,error}`); `authorizePdfDownload` devolve a URL com o ticket. Detalhes de cada assinatura em [ClienteAPI](#clienteapi).
+Fonte: [api.js](https://github.com/skzun/Synple/blob/c8fc9f17c3af55e451343d62d182ba59d6dffdff/Synple/mobile/src/services/api.js). Funções do incremento: `saveMeetingMinutesWithApi`, `submitMeetingMinutesWithApi`, `approveMeetingMinutesWithApi`, `createMeetingVoteWithApi`, `castMeetingVoteWithApi`, `closeMeetingVoteWithApi`, `fetchMeetingParticipationReportWithApi` e `authorizePdfDownload`. Todas enviam o token Bearer da sessão e devolvem `Result` (`{success:true,...}` ou `{success:false,error}`); `authorizePdfDownload` devolve a URL com o ticket. Detalhes de cada assinatura em [ClienteAPI](#clienteapi).
 
 ### MeetingRules «module»
 
-Fonte: [meetings.js](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/Synple/mobile/src/services/meetings.js).
+Fonte: [meetings.js](https://github.com/skzun/Synple/blob/c8fc9f17c3af55e451343d62d182ba59d6dffdff/Synple/mobile/src/services/meetings.js).
 
 | Operação | Retorno | Responsabilidade |
 | --- | --- | --- |
@@ -379,7 +379,7 @@ Fonte: [meetings.js](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469d
 
 ### MinutesPdfClient «module»
 
-Fonte: [meetingMinutesPdf.js](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/Synple/mobile/src/services/meetingMinutesPdf.js).
+Fonte: [meetingMinutesPdf.js](https://github.com/skzun/Synple/blob/c8fc9f17c3af55e451343d62d182ba59d6dffdff/Synple/mobile/src/services/meetingMinutesPdf.js).
 
 | Operação | Retorno | Responsabilidade |
 | --- | --- | --- |
@@ -389,7 +389,7 @@ Fonte: [meetingMinutesPdf.js](https://github.com/skzun/BRTPDS2/blob/2b302c15c899
 
 ### MeetingsRouter «module»
 
-Fonte: [meetings.js](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/Synple/backend/src/routes/meetings.js). Além de `createMeetingsRouter` (ver [RotasReuniao](#rotasreuniao)):
+Fonte: [meetings.js](https://github.com/skzun/Synple/blob/c8fc9f17c3af55e451343d62d182ba59d6dffdff/Synple/backend/src/routes/meetings.js). Além de `createMeetingsRouter` (ver [RotasReuniao](#rotasreuniao)):
 
 | Operação | Retorno | Responsabilidade |
 | --- | --- | --- |
@@ -403,7 +403,7 @@ Fonte: [meetings.js](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469d
 
 ### RequestError
 
-Fonte: [meetings.js](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/Synple/backend/src/routes/meetings.js). Classe que estende `Error`.
+Fonte: [meetings.js](https://github.com/skzun/Synple/blob/c8fc9f17c3af55e451343d62d182ba59d6dffdff/Synple/backend/src/routes/meetings.js). Classe que estende `Error`.
 
 | Membro | Tipo | Descrição |
 | --- | --- | --- |
@@ -414,7 +414,7 @@ Fonte: [meetings.js](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469d
 
 ### Security «module» e MinutesPdfGenerator «module»
 
-[security.js](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/Synple/backend/src/services/security.js): `authenticate(req, res, next)` valida o Bearer ou o ticket de download; `bindActor(req, res, next)` força `userId` igual à sessão; `scopeSnapshot(data, actor)` filtra a sincronização. Detalhes em [Seguranca](#seguranca). [meetingMinutesPdf.js](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/Synple/backend/src/services/meetingMinutesPdf.js): `generateMeetingMinutesPdf(snapshot): Promise<Buffer>` gera o PDF da ata em memória.
+[security.js](https://github.com/skzun/Synple/blob/c8fc9f17c3af55e451343d62d182ba59d6dffdff/Synple/backend/src/services/security.js): `authenticate(req, res, next)` valida o Bearer ou o ticket de download; `bindActor(req, res, next)` força `userId` igual à sessão; `scopeSnapshot(data, actor)` filtra a sincronização. Detalhes em [Seguranca](#seguranca). [meetingMinutesPdf.js](https://github.com/skzun/Synple/blob/c8fc9f17c3af55e451343d62d182ba59d6dffdff/Synple/backend/src/services/meetingMinutesPdf.js): `generateMeetingMinutesPdf(snapshot): Promise<Buffer>` gera o PDF da ata em memória.
 
 ## Operações de projeto com implementação correspondente
 
@@ -422,7 +422,7 @@ As assinaturas abaixo são extraídas dos exports atuais. Os parâmetros entre c
 
 ### PresencaPDF
 
-Fonte: [Synple/backend/src/services/attendancePdf.js](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/Synple/backend/src/services/attendancePdf.js).
+Fonte: [Synple/backend/src/services/attendancePdf.js](https://github.com/skzun/Synple/blob/c8fc9f17c3af55e451343d62d182ba59d6dffdff/Synple/backend/src/services/attendancePdf.js).
 
 | Operação e parâmetros | Retorno | Responsabilidade / efeito / erro |
 | --- | --- | --- |
@@ -430,7 +430,7 @@ Fonte: [Synple/backend/src/services/attendancePdf.js](https://github.com/skzun/B
 
 ### ClienteAPI
 
-Fonte: [Synple/mobile/src/services/api.js](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/Synple/mobile/src/services/api.js).
+Fonte: [Synple/mobile/src/services/api.js](https://github.com/skzun/Synple/blob/c8fc9f17c3af55e451343d62d182ba59d6dffdff/Synple/mobile/src/services/api.js).
 
 | Operação e parâmetros | Retorno | Responsabilidade / efeito / erro |
 | --- | --- | --- |
@@ -478,7 +478,7 @@ Fonte: [Synple/mobile/src/services/api.js](https://github.com/skzun/BRTPDS2/blob
 
 ### Seguranca
 
-Fonte: [Synple/backend/src/services/security.js](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/Synple/backend/src/services/security.js).
+Fonte: [Synple/backend/src/services/security.js](https://github.com/skzun/Synple/blob/c8fc9f17c3af55e451343d62d182ba59d6dffdff/Synple/backend/src/services/security.js).
 
 | Operação e parâmetros | Retorno | Responsabilidade / efeito / erro |
 | --- | --- | --- |
@@ -492,7 +492,7 @@ Fonte: [Synple/backend/src/services/security.js](https://github.com/skzun/BRTPDS
 
 ### Autorizacao
 
-Fonte: [Synple/backend/src/services/authorization.js](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/Synple/backend/src/services/authorization.js).
+Fonte: [Synple/backend/src/services/authorization.js](https://github.com/skzun/Synple/blob/c8fc9f17c3af55e451343d62d182ba59d6dffdff/Synple/backend/src/services/authorization.js).
 
 | Operação e parâmetros | Retorno | Responsabilidade / efeito / erro |
 | --- | --- | --- |
@@ -500,7 +500,7 @@ Fonte: [Synple/backend/src/services/authorization.js](https://github.com/skzun/B
 
 ### SessaoDispositivo
 
-Fonte: [Synple/mobile/src/services/session.js](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/Synple/mobile/src/services/session.js).
+Fonte: [Synple/mobile/src/services/session.js](https://github.com/skzun/Synple/blob/c8fc9f17c3af55e451343d62d182ba59d6dffdff/Synple/mobile/src/services/session.js).
 
 | Operação e parâmetros | Retorno | Responsabilidade / efeito / erro |
 | --- | --- | --- |
@@ -513,7 +513,7 @@ Fonte: [Synple/mobile/src/services/session.js](https://github.com/skzun/BRTPDS2/
 
 ### Cache
 
-Fonte: [Synple/mobile/src/services/storage.js](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/Synple/mobile/src/services/storage.js).
+Fonte: [Synple/mobile/src/services/storage.js](https://github.com/skzun/Synple/blob/c8fc9f17c3af55e451343d62d182ba59d6dffdff/Synple/mobile/src/services/storage.js).
 
 | Operação e parâmetros | Retorno | Responsabilidade / efeito / erro |
 | --- | --- | --- |
@@ -522,7 +522,7 @@ Fonte: [Synple/mobile/src/services/storage.js](https://github.com/skzun/BRTPDS2/
 
 ### Sanitizador
 
-Fonte: [Synple/mobile/src/services/cacheSafety.js](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/Synple/mobile/src/services/cacheSafety.js).
+Fonte: [Synple/mobile/src/services/cacheSafety.js](https://github.com/skzun/Synple/blob/c8fc9f17c3af55e451343d62d182ba59d6dffdff/Synple/mobile/src/services/cacheSafety.js).
 
 | Operação e parâmetros | Retorno | Responsabilidade / efeito / erro |
 | --- | --- | --- |
@@ -530,7 +530,7 @@ Fonte: [Synple/mobile/src/services/cacheSafety.js](https://github.com/skzun/BRTP
 
 ### GeradorPDF
 
-Fonte: [Synple/backend/src/services/meetingMinutesPdf.js](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/Synple/backend/src/services/meetingMinutesPdf.js).
+Fonte: [Synple/backend/src/services/meetingMinutesPdf.js](https://github.com/skzun/Synple/blob/c8fc9f17c3af55e451343d62d182ba59d6dffdff/Synple/backend/src/services/meetingMinutesPdf.js).
 
 | Operação e parâmetros | Retorno | Responsabilidade / efeito / erro |
 | --- | --- | --- |
@@ -538,7 +538,7 @@ Fonte: [Synple/backend/src/services/meetingMinutesPdf.js](https://github.com/skz
 
 ### Correio
 
-Fonte: [Synple/backend/src/services/mailer.js](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/Synple/backend/src/services/mailer.js).
+Fonte: [Synple/backend/src/services/mailer.js](https://github.com/skzun/Synple/blob/c8fc9f17c3af55e451343d62d182ba59d6dffdff/Synple/backend/src/services/mailer.js).
 
 | Operação e parâmetros | Retorno | Responsabilidade / efeito / erro |
 | --- | --- | --- |
@@ -547,7 +547,7 @@ Fonte: [Synple/backend/src/services/mailer.js](https://github.com/skzun/BRTPDS2/
 
 ### RotasReuniao
 
-Fonte: [Synple/backend/src/routes/meetings.js](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/Synple/backend/src/routes/meetings.js).
+Fonte: [Synple/backend/src/routes/meetings.js](https://github.com/skzun/Synple/blob/c8fc9f17c3af55e451343d62d182ba59d6dffdff/Synple/backend/src/routes/meetings.js).
 
 | Operação e parâmetros | Retorno | Responsabilidade / efeito / erro |
 | --- | --- | --- |
@@ -555,7 +555,7 @@ Fonte: [Synple/backend/src/routes/meetings.js](https://github.com/skzun/BRTPDS2/
 
 ### RotasComissao
 
-Fonte: [Synple/backend/src/routes/commissions.js](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/Synple/backend/src/routes/commissions.js).
+Fonte: [Synple/backend/src/routes/commissions.js](https://github.com/skzun/Synple/blob/c8fc9f17c3af55e451343d62d182ba59d6dffdff/Synple/backend/src/routes/commissions.js).
 
 | Operação e parâmetros | Retorno | Responsabilidade / efeito / erro |
 | --- | --- | --- |
@@ -563,7 +563,7 @@ Fonte: [Synple/backend/src/routes/commissions.js](https://github.com/skzun/BRTPD
 
 ### RotasUsuario
 
-Fonte: [Synple/backend/src/routes/users.js](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/Synple/backend/src/routes/users.js).
+Fonte: [Synple/backend/src/routes/users.js](https://github.com/skzun/Synple/blob/c8fc9f17c3af55e451343d62d182ba59d6dffdff/Synple/backend/src/routes/users.js).
 
 | Operação e parâmetros | Retorno | Responsabilidade / efeito / erro |
 | --- | --- | --- |
@@ -571,7 +571,7 @@ Fonte: [Synple/backend/src/routes/users.js](https://github.com/skzun/BRTPDS2/blo
 
 ### RotasSincronizacao
 
-Fonte: [Synple/backend/src/routes/sync.js](https://github.com/skzun/BRTPDS2/blob/2b302c15c8998aced469dae885c3b44c670f003d/Synple/backend/src/routes/sync.js).
+Fonte: [Synple/backend/src/routes/sync.js](https://github.com/skzun/Synple/blob/c8fc9f17c3af55e451343d62d182ba59d6dffdff/Synple/backend/src/routes/sync.js).
 
 | Operação e parâmetros | Retorno | Responsabilidade / efeito / erro |
 | --- | --- | --- |

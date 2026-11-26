@@ -1,6 +1,6 @@
 # Versões configuradas
 
-Extraídas dos manifests e lockfiles do checkout 2b302c15c8998aced469dae885c3b44c670f003d. Não equivalem à versão instalada em um aparelho nem à versão efetiva do servidor em execução.
+Extraídas dos manifests e lockfiles do checkout c8fc9f17c3af55e451343d62d182ba59d6dffdff. Não equivalem à versão instalada em um aparelho nem à versão efetiva do servidor em execução.
 
 ## mobile
 
@@ -11,18 +11,18 @@ Versão do pacote: 2.0.0.
 | @react-native-async-storage/async-storage | 2.2.0 | 2.2.0 |
 | @react-native-community/datetimepicker | 9.2.1 | 9.2.1 |
 | @react-native-google-signin/google-signin | ^16.1.5 | 16.2.0 |
-| expo | ^58.0.23 | 58.0.23 |
-| expo-auth-session | ~58.0.17 | 58.0.17 |
+| expo | ~58.1.0 | 58.1.0 |
+| expo-auth-session | ~58.0.19 | 58.0.20 |
 | expo-build-properties | ~58.0.12 | 58.0.12 |
-| expo-dev-client | ~58.0.20 | 58.0.20 |
-| expo-document-picker | ~58.0.4 | 58.0.4 |
-| expo-file-system | ~58.0.13 | 58.0.13 |
-| expo-local-authentication | ~58.0.2 | 58.0.2 |
-| expo-secure-store | ~58.0.2 | 58.0.2 |
-| expo-splash-screen | ~58.0.13 | 58.0.13 |
-| expo-status-bar | ~58.0.4 | 58.0.4 |
+| expo-dev-client | ~58.0.21 | 58.0.22 |
+| expo-document-picker | ~58.0.5 | 58.0.5 |
+| expo-file-system | ~58.0.14 | 58.0.15 |
+| expo-local-authentication | ~58.0.3 | 58.0.3 |
+| expo-secure-store | ~58.0.3 | 58.0.3 |
+| expo-splash-screen | ~58.0.15 | 58.0.15 |
+| expo-status-bar | ~58.0.5 | 58.0.5 |
 | expo-system-ui | ~58.0.7 | 58.0.7 |
-| expo-web-browser | ~58.0.7 | 58.0.7 |
+| expo-web-browser | ~58.1.0 | 58.1.0 |
 | react | ^19.3.0 | 19.3.0 |
 | react-dom | ^19.3.0 | 19.3.0 |
 | react-native | 0.88.1 | 0.88.1 |

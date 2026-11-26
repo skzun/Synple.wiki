@@ -1,4 +1,4 @@
-> Referência documental do código 2b302c1, com erratas editoriais desta revisão. Para alterações recentes e limites de validação, consulte [Estado atual e pendências](Estado-atual-e-pendencias).
+> Referência documental do código c8fc9f1, com erratas editoriais desta revisão. Para alterações recentes e limites de validação, consulte [Estado atual e pendências](Estado-atual-e-pendencias).
 
 > Revisão de 30/10/2026: a análise abaixo é documental. Não representa avaliação manual executada dos aplicativos. O roteiro ao final deve ser realizado e ter evidências registradas.
 
